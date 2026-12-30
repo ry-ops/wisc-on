@@ -16,5 +16,5 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["chrome", "vite/client", "node"]
   },
-  "include": ["src", "test", "manifest.config.ts", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "test", "site/*.ts", "manifest.config.ts", "vite.config.ts", "vitest.config.ts"]
 }

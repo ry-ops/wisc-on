@@ -6,6 +6,8 @@
 
 A Chrome extension that puts buttons on the [WPR Music playlist](https://www.wpr.org/music/wpr-music-network-playlists). It's the public-radio sibling of [Rawk On](https://github.com/ry-ops/rawk-on), built for a page where the next piece might be a wind quintet, a Coltrane side or a folk song.
 
+**[See it work](https://ry-ops.github.io/wisc-on/)**: step through each button, run the matcher in your browser, and play a whole day of WPR Music on one record.
+
 > Version 0.1.0. It works on the live WPR page with TIDAL. Spotify is only tested with a stand-in so far.
 
 ## What it does
@@ -51,12 +53,14 @@ Logins and the record of your playlists stay in Chrome's local storage. The exte
 | `npm test` | Run the tests |
 | `npm run typecheck` | Check types |
 | `npm run pack` | Build a zip without the pinned key |
+| `npm run site` | Build the website into `_site` (needs Node 24) |
 
 ```
 src/content      reads the playlist and draws the buttons
 src/shared       the matcher (match, work, people, text) and settings
 src/background   TIDAL, Spotify, logins and playlists
 test/fixtures    72 rows captured from the page
+site             the website, built from the files above
 ```
 
 ## Not affiliated
