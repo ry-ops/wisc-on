@@ -259,5 +259,5 @@ Each new site meets every line, or says in its pull request why a line doesn't a
 - **One drawing per scene.** The tutorials are drawn for a phone's width, so there is no second layout. The landscapes crop to their centre.
 - **Pictures repeat.** Ryan asked for it. A tutorial starts over a few seconds after it ends, and a landscape keeps moving. Both wait off screen, and Pause motion, reduced motion or clicking a step stops them.
 - **Place names, not numbered runs.** The stops give the page its order.
-- **No changelog page or feed.** There is one version and no changelog yet.
+- **No changelog page or feed.** There's no changelog yet.
 - **No licence stated,** because the repository has none.
