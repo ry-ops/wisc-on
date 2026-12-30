@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { JSDOM } from 'jsdom'
 import { EVENING, FAQ, SITE, build } from './build.mjs'
 import { PIECES, match, readTitle } from './demo-data.ts'
+import { OUT, draw } from './readme.mjs'
 
 const root = new URL('..', import.meta.url).pathname
 let out, html, doc, css
@@ -139,4 +140,23 @@ describe('colour', () => {
 it('points its addresses at the real site', () => {
   expect(page('sitemap.xml')).toContain('<loc>' + SITE + '</loc>')
   expect(doc.querySelector('link[rel=canonical]').href).toBe(SITE)
+})
+
+describe('the README pictures', () => {
+  const readme = readFileSync(join(root, 'README.md'), 'utf8')
+  const names = [...new Set(draw().map(([n]) => n.replace(/-(light|dark)\.svg$/, '')))]
+  it('are the ones site/readme.mjs draws (npm run readme)', () => {
+    for (const [name, svg] of draw()) expect(readFileSync(join(OUT, name), 'utf8') === svg, name).toBe(true)
+  })
+  it('are all shown, in both themes, and described', () => {
+    for (const n of names) expect(readme).toMatch(new RegExp('srcset="docs/readme/' + n + '-dark\\.svg"><img src="docs/readme/' + n + '-light\\.svg" width="100%" alt="[^"]{30,}"'))
+  })
+  it('are well formed, load nothing, and can hold still', () => {
+    for (const [name, svg] of draw()) {
+      const d = new JSDOM(svg, { contentType: 'image/svg+xml' }).window.document
+      expect(d.documentElement.localName, name).toBe('svg')
+      expect(svg, name).toContain('prefers-reduced-motion:reduce')
+      expect(svg.replace('http://www.w3.org/2000/svg', ''), name).not.toMatch(/https?:|<script|light-dark/)
+    }
+  })
 })
