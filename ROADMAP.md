@@ -4,9 +4,7 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 
 ## Next up
 
-1. **Try the store copy.** Version 0.1.0 is [in the Chrome Web Store](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc).
-   - Install it and log in to TIDAL. The store copy has a different extension ID, so this login hasn't been tested yet. Its login address is in the TIDAL app.
-   - Finish the how-to video with the real store page, then post it. The rest of it is made.
+1. **Finish the how-to video.** Version 0.1.0 is [in the Chrome Web Store](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc), so add the real store page, then post it. The rest of it is made.
 2. **Add the website to Google Search Console and Bing.**
    - Add `https://ry-ops.github.io/wisc-on/` as a site in Search Console and choose the "HTML tag" way to verify it.
    - Put that tag on the site, then submit the sitemap.
@@ -34,5 +32,5 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 
 ## Done
 
-- **December 30, 2026:** version 0.1.0 published in the Chrome Web Store, store link in the README and on the website, website, animated README, list of shows, Simply Folk run through TIDAL (52 of 57 pieces, then 54 with the title fix), guide pages for TIDAL, Spotify and shows, stricter jazz matching, Evening Jazz run through TIDAL (34 of 40 pieces).
+- **December 30, 2026:** version 0.1.0 published in the Chrome Web Store, store copy installed and working, store link in the README and on the website, website, animated README, list of shows, Simply Folk run through TIDAL (52 of 57 pieces, then 54 with the title fix), guide pages for TIDAL, Spotify and shows, stricter jazz matching, Evening Jazz run through TIDAL (34 of 40 pieces).
 - **December 29, 2026:** version 0.1.0 submitted to the store, first whole show run through TIDAL (Drivetime Classics, 12 of 15 pieces).
