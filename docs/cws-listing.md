@@ -42,7 +42,9 @@ No analytics, no ads and no server. Your login stays in your browser, and Wisc O
 Wisc On is an unofficial listener project, not affiliated with or endorsed by Wisconsin Public Radio, NPR, TIDAL or Spotify.
 ```
 
-**Images**, in `docs/store`: `screenshot-1-1280x800.png`, `screenshot-2-1280x800.png`, `promo-small-440x280.png`. The store icon is `public/icons/icon-128.png`.
+**Images**, in `docs/store`: `screenshot-1-1280x800.png`, `screenshot-2-1280x800.png`, `promo-small-440x280.png`. Upload `store-icon-128.png` as the **Store icon**: the dashboard doesn't take it from the zip.
+
+**Homepage URL:** `https://github.com/ry-ops/wisc-on`. **Support URL:** `https://github.com/ry-ops/wisc-on/issues`.
 
 ## Privacy
 
