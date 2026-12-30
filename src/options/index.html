@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/icons/icon-48.png" alt="" width="40" height="40" />
+        <h1 id="brand"></h1>
+      </header>
+      <p>Adds pieces from the WPR Music playlist page to a daily playlist, one per show.</p>
+
+      <section>
+        <h2>Music service</h2>
+        <div class="tabs" role="group" aria-label="Music service">
+          <button id="providerTidal" type="button">TIDAL</button>
+          <button id="providerSpotify" type="button">Spotify</button>
+        </div>
+      </section>
+
+      <section id="addressSection" hidden>
+        <h2>Your app's login address</h2>
+        <p>Login fails until this address is in your app's redirect list at <a id="portalLink" target="_blank" rel="noopener"></a>. Copy it exactly, with the slash at the end, and save it there.</p>
+        <div class="copy">
+          <code id="redirectUri">…</code>
+          <button id="copyRedirect" type="button">Copy</button>
+        </div>
+      </section>
+
+      <section>
+        <h2><label for="clientId">Client ID</label></h2>
+        <p id="credNote"></p>
+        <div class="copy">
+          <input id="clientId" type="text" autocomplete="off" spellcheck="false" />
+          <button id="saveCreds" type="button">Save</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Connect</h2>
+        <p id="statusText">Checking…</p>
+        <button id="loginBtn" class="primary" type="button">Log in</button>
+        <button id="logoutBtn" type="button" hidden>Log out</button>
+        <p id="authError" role="alert"></p>
+      </section>
+
+      <section>
+        <h2>Start playlists over</h2>
+        <p>Forgets which playlists belong to which show, so the next piece you add starts a new one. Playlists already on the service stay there.</p>
+        <button id="clearCacheBtn" type="button">Forget playlists</button>
+        <span id="clearMsg" role="status"></span>
+      </section>
+
+      <footer>An unofficial listener project, not affiliated with or endorsed by Wisconsin Public Radio, NPR, TIDAL or Spotify.</footer>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f3; --fg: #1c1c1c; --soft: #4d5a55; --line: #c3ccc7;
+  --accent: #17463c; --on-accent: #fff; --field: #fff; --bad: #8a3b12;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121a17; --fg: #eef2f0; --soft: #a9b6b1; --line: #35443e; --accent: #8fd0bd; --on-accent: #0c1f1a; --field: #1a2521; --bad: #f0a67c; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 40px 20px; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+main { max-width: 600px; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 12px; }
+h1 { margin: 0; font-size: 28px; }
+h2 { margin: 0 0 6px; font-size: 17px; }
+p { margin: 0 0 12px; }
+section { padding: 22px 0; border-top: 1px solid var(--line); }
+a { color: var(--accent); }
+button {
+  min-height: 40px; padding: 0 16px; font: 600 15px/1 system-ui, sans-serif;
+  color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 6px; cursor: pointer;
+}
+button.primary, .tabs button[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid #e0a526; outline-offset: 2px; }
+.tabs, .copy { display: flex; gap: 8px; }
+.copy code, .copy input {
+  flex: 1; min-width: 0; min-height: 40px; padding: 9px 12px;
+  color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 6px;
+}
+.copy code { font: 14px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; }
+.copy input { font: inherit; }
+#authError { margin: 12px 0 0; color: var(--bad); }
+#clearMsg { margin-left: 10px; color: var(--soft); }
+footer { padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
