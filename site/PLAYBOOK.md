@@ -250,6 +250,8 @@ Each new site meets every line, or says in its pull request why a line doesn't a
 - [ ] **Step through every tutorial in a real browser and look at each frame.** Two bugs showed only there: a class name shared by a button and a playing picture, and a step clicked before its picture had first played.
 - [ ] **Contrast is checked on every ground.** Each section has its own colours, so the test reads the stylesheet and checks each text colour on each one, day and night.
 
+- [ ] **The store copy can lag the code.** The README's Install section is the one place with the store link and the store's version, and its "Coming in" section lists what that version lacks. The build reads all three, so the page promises store users nothing they don't have yet. When the store catches up, change the README and that copy goes away by itself.
+
 ## Where this site differs
 
 - **Node, not Python.** The other sites use only the Python standard library. This one runs the extension's TypeScript matcher at build time and in the page, so it uses the project's own tools: Node, esbuild and vitest.

@@ -64,6 +64,26 @@ describe('what the page says', () => {
     if (!existsSync(join(root, 'LICENSE'))) expect(text).not.toMatch(/open.source|MIT licen/i)
     for (const p of ['index.html', 'privacy/index.html', 'llms.txt']) expect(page(p)).toContain('not affiliated with or endorsed by Wisconsin Public Radio')
   })
+  it('sends people to the Chrome Web Store, and never says it is in review', () => {
+    const store = 'https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc'
+    for (const s of ['.hero .cta a.on', '#tutorials .cta a.on', 'footer nav a']) expect(doc.querySelector(s).href, s).toBe(store)
+    for (const g of GUIDES()) expect(new JSDOM(page(g.path + 'index.html')).window.document.querySelector('.cta a.on').href, g.path).toBe(store)
+    expect(page('llms.txt')).toContain(store)
+    for (const p of [...PAGES, 'llms.txt', 'llms-full.txt']) expect(page(p), p).not.toMatch(/in review|once it's approved/i)
+  })
+  it('says what the store copy lacks for as long as the README does, and no longer', () => {
+    const readme = readFileSync(join(root, 'README.md'), 'utf8')
+    const [, next] = readme.match(/\n### Coming in (\d+\.\d+\.\d+)\n/) ?? []
+    const [, now] = readme.match(/The store has version (\d+\.\d+\.\d+)\./)
+    expect(JSON.parse(page('wisc-on.json')).version).toBe(now)
+    expect(next).not.toBe(now)
+    expect(doc.querySelector('.next h3')?.textContent).toBe(next && 'Coming in ' + next)
+    // Take the section out and these sentences have to go with it.
+    if (!next) expect(readme).not.toMatch(/reach the store in version|is less strict with jazz/)
+  })
+  it('gives the setup guides the login address the store copy has', () => {
+    for (const p of ['docs/setup-tidal.md', 'docs/setup-spotify.md']) expect(readFileSync(join(root, p), 'utf8'), p).toContain('https://ookaaacholchidhphlbpaffmphhfljgc.chromiumapp.org/')
+  })
   it('keeps descriptions short enough to show whole', () => {
     for (const p of PAGES) expect(new JSDOM(page(p)).window.document.querySelector('meta[name=description]').content.length).toBeLessThanOrEqual(160)
   })
@@ -117,6 +137,16 @@ describe('markup', () => {
     for (const rule of css.match(/[^{}]*\{[^{}]*infinite[^{}]*\}/g)) expect(rule).toMatch(/\.play \.landart/)
     expect(css).toContain('.play.away .landart .a{animation-play-state:paused}')
     expect(html).not.toMatch(/repeatCount/)
+  })
+})
+
+describe('the hero', () => {
+  it('leaves room under its buttons for the tallest pine, and stops the rings before the headline', () => {
+    const pines = doc.querySelector('.hero .near').getAttribute('d').split('M').slice(1).map((p) => 790 - parseFloat(p.split(' ')[1]))
+    const [, least, share, more] = css.match(/\.hero \.wrap\{[^}]*padding-bottom:max\((\d+)px,calc\(([\d.]+)vw \+ (\d+)px\)\)/).map(Number)
+    for (const width of [1001, 1280, 1440, 1920, 2560]) expect(Math.max(least, (share / 100) * width + more), width).toBeGreaterThan(Math.max(...pines) * (width / 1440) + 20)
+    const shown = [...doc.querySelectorAll('.hero .rings circle')].slice(0, 5).map((c) => +c.getAttribute('r'))
+    expect(Math.max(...shown, +css.match(/ringing-hero\{.*?r:(\d+)px\}\}/)[1])).toBeLessThan(390)
   })
 })
 

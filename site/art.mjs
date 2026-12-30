@@ -351,6 +351,26 @@ function frame(y, h, addr) {
   return box(20, y, 520, h, 'card', 12) + '<path class="hair" d="M20 ' + (y + 44) + 'H540"/><circle cx="42" cy="' + (y + 22) + '" r="6" class="dot"/><circle cx="62" cy="' + (y + 22) + '" r="6" class="dot"/><circle cx="82" cy="' + (y + 22) + '" r="6" class="dot"/>' + box(104, y + 8, 420, 28, 'addr', 14) + T(120, y + 28, addr, 'mono', 15)
 }
 
+/** The Chrome Web Store, for most people. install() is for developers. */
+export function store() {
+  const D = 11
+  const mini = (x, y, size, r) => box(x, y, size, size, 'icon', r) + '<svg x="' + (x + size * 0.09) + '" y="' + (y + size * 0.09) + '" width="' + f(size * 0.82) + '" height="' + f(size * 0.82) + '" viewBox="0 0 200 200"><path class="iconl" d="' + outline(200, 14) + '"/></svg>'
+  return scene('s-store', 470, D, [
+    [0, 'Open Wisc On in the Chrome Web Store and click Add to Chrome.'],
+    [2.8, 'Chrome asks if you’re sure. Click Add extension.'],
+    [5.8, 'Wisc On is installed. Chrome keeps it up to date from here.'],
+    [7.2, 'To keep it in your toolbar, click the puzzle piece, then the pin.'],
+  ], 'Adding Wisc On to Chrome', 'On Wisc On’s page in the Chrome Web Store, Add to Chrome is clicked, then Add extension. The puzzle piece and the pin put Wisc On’s icon in the toolbar.',
+    box(20, 20, 520, 430, 'card', 12) + '<path class="hair" d="M20 64H540"/><circle cx="42" cy="42" r="6" class="dot"/><circle cx="62" cy="42" r="6" class="dot"/><circle cx="82" cy="42" r="6" class="dot"/>' + box(104, 28, 318, 28, 'addr', 14) + T(120, 48, 'chromewebstore.google.com', 'mono', 15) +
+    '<path class="off" d="M487 34h7a5 5 0 1 1 9 0h7v7a5 5 0 1 1 0 9v6h-23v-6a5 5 0 1 0 0-9z"/><g ' + a('fade', 9.5, 0.4) + '>' + mini(442, 29, 26, 6) + '</g>' +
+    mini(42, 86, 66, 14) + T(126, 114, 'Wisc On', 'b', 23) + T(126, 140, 'Free · Extension', 'dim', 16) +
+    '<g ' + a('gone', 5.8, 0.3) + '>' + pill(366, 99, 152, 'Add to Chrome', 'pill') + '</g><g ' + a('fade', 6, 0.3) + '>' + pill(320, 99, 198, 'Remove from Chrome', 'pill2') + '</g>' +
+    box(42, 176, 476, 252, 'card2', 10) + box(66, 206, 428, 192, 'card', 4) + '<rect x="66" y="206" width="6" height="192" class="bar"/>' + T(88, 240, waltz.when, 'red b', 17) + T(88, 280, waltz.title, 'serif b', 23) + T(88, 308, waltz.l1, '', 16) + pill(88, 336, 84, 'Add', 'pill') + pill(180, 336, 96, 'Add hour', 'pill2') + pill(284, 336, 98, 'Add show', 'pill2') +
+    '<g ' + a('win', 2.8, 3) + '>' + box(130, 172, 390, 190, 'dark', 12) + T(156, 212, 'Add “Wisc On”?', 'darkt b', 21) + T(156, 244, 'It can:', 'darkt', 16) + T(156, 270, '• Read your browsing history …', 'darkt', 16) + T(300, 325, 'Cancel', 'darkt b', 17, 'text-anchor="middle"') + pill(352, 299, 146, 'Add extension', 'pillw') + '</g>' +
+    '<g ' + a('win', 7.9, 2) + '>' + box(290, 72, 236, 96, 'note', 8) + T(308, 100, 'Extensions', 'b', 17) + mini(308, 118, 28, 6) + T(348, 138, 'Wisc On', '', 17) + '<path class="off" d="M488 116h16v3l-3 2v8l5 5v3h-8.500v9l-1.500 3l-1.500-3v-9h-8.500v-3l5-5v-8l-3-2z"/></g>' +
+    pointer([[0.5, 300, 330], [1.6, 440, 122], [2.2, 440, 122, true], [4.8, 424, 322, true], [7.4, 498, 48, true], [9, 496, 134, true]], D))
+}
+
 export function install() {
   const D = 12
   return scene('s-install', 480, D, [

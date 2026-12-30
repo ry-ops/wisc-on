@@ -2,8 +2,9 @@
 
 You need a TIDAL subscription. Wisc On comes with its own TIDAL developer app, so there is nothing to set up:
 
-1. In Wisc On, open **Settings and login** and choose **TIDAL**.
-2. Click **Log in to TIDAL** and approve the login in the tab that opens.
+1. [Add Wisc On to Chrome](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc) from the Chrome Web Store.
+2. In Wisc On, open **Settings and login** and choose **TIDAL**.
+3. Click **Log in to TIDAL** and approve the login in the tab that opens.
 
 ## Using your own developer app
 
@@ -19,14 +20,14 @@ No client secret is needed. Login uses PKCE.
 
 ## For the maintainer
 
-The built-in app's redirect list needs one address for each extension ID:
+The built-in app's redirect list needs one address for each extension ID. Both are in it, and both have to stay, or that copy can't log in:
 
+- From the Chrome Web Store: `https://ookaaacholchidhphlbpaffmphhfljgc.chromiumapp.org/`
 - Loaded unpacked: `https://jbkedgoaekegoombclnmjadflmnhbfdl.chromiumapp.org/`
-- From the Chrome Web Store: the store assigns the ID on the first upload. Add `https://<store id>.chromiumapp.org/` before the listing goes live, or store users can't log in.
 
 ## If it doesn't work
 
 | What you see | What to do |
 | --- | --- |
-| A redirect or client error on the login page | The address in the app has to match the extension's exactly, slash included. |
+| A redirect or client error on the login page | If you use your own developer app, its address has to match the one in Settings exactly, slash included. If you use the built-in one, tell me at <https://github.com/ry-ops/wisc-on/issues>. |
 | "Your TIDAL login expired" | Log in again from Settings. |

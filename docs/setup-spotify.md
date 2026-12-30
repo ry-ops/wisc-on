@@ -1,14 +1,16 @@
 # Connect Spotify
 
-You need a Spotify developer app of your own. The account that owns it needs Premium.
+[Add Wisc On to Chrome](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc) from the Chrome Web Store first. You also need a Spotify developer app of your own. The account that owns it needs Premium.
 
 ## If you already have a Rawk On app
 
-The same app works for both extensions. Each has its own login address, so add this one next to the one already there (if you installed from the Chrome Web Store, copy the one shown in Settings instead):
+The same app works for both extensions. Each has its own login address, so add this one next to the one already there:
 
 ```
-https://jbkedgoaekegoombclnmjadflmnhbfdl.chromiumapp.org/
+https://ookaaacholchidhphlbpaffmphhfljgc.chromiumapp.org/
 ```
+
+That's the address for the Chrome Web Store copy. If you built Wisc On from the code, use `https://jbkedgoaekegoombclnmjadflmnhbfdl.chromiumapp.org/` instead. Settings always shows the right one.
 
 1. Open your app at <https://developer.spotify.com/dashboard>, then **Settings** and **Edit**.
 2. Add the address above to its **Redirect URIs**, with the slash at the end, and save. Leave Rawk On's address in place.

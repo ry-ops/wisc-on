@@ -70,15 +70,23 @@ code{font:.88em var(--mono)}
 .ground{padding-block:clamp(36px,5vw,72px) clamp(72px,9vw,136px)}
 .deep{color-scheme:dark!important;color:var(--ink)}
 .hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 62%,var(--sky3));overflow:hidden;min-height:clamp(700px,calc(100svh - 58px),max(880px,46vw));display:flex;flex-direction:column}
-.hero .wrap{position:relative;z-index:2;padding-top:clamp(36px,6vh,84px);padding-bottom:40px;max-width:1600px}
+/* The words keep clear of the picture at every width. The pines stand 220
+   units tall in a drawing 1440 wide, so the space under the buttons grows with
+   the window. */
+.hero .wrap{position:relative;z-index:2;padding-top:clamp(36px,6vh,84px);padding-bottom:max(232px,calc(15.3vw + 28px));max-width:1600px}
 .hero h1{max-width:10.6em}.hero .lede{font:400 clamp(20px,1.75vw,25px)/1.42 var(--serif);max-width:24em;margin:22px 0 0}
-.hero .small{margin-top:20px;max-width:30em;color:var(--ink2)}
 .hero .view{position:absolute;inset:0;background:none}.hero .landart{height:100%;overflow:visible}.hero .landart>rect[fill]{display:none}
+/* The headline ends about 390 units from the mast, so the rings stop at 370. */
+.hero .rings circle:nth-child(n+6){display:none}.hero .play .landart .a.ring{animation-name:ringing-hero;animation-duration:6s}
+@media (min-width:1001px){.hero .stars .behind{display:none}}
+@keyframes ringing-hero{0%{opacity:0;r:4px}15%{opacity:.8}100%{opacity:0;r:370px}}
+/* Narrower than this, the picture sits under the words and fades in below them. */
 @media (max-width:1000px){
-  .hero{min-height:0}.hero .view{position:relative;height:440px;margin-top:-90px;inset:auto;overflow:visible}
-  .hero .landart{position:absolute;bottom:0;left:50%;height:560px;width:1021px;max-width:none;margin-left:-603px}
+  .hero{min-height:0}.hero .wrap{padding-bottom:16px}.hero .view{position:relative;height:450px;inset:auto;-webkit-mask-image:linear-gradient(#0000,#000 100px);mask-image:linear-gradient(#0000,#000 100px)}
+  .hero .landart{position:absolute;bottom:0;left:max(calc(50% - 603px),calc(100% - 1021px));height:560px;width:1021px;max-width:none}
 }
 @media (max-width:620px){.landart{height:300px}}
+@media (max-width:430px){.hero .cta{gap:10px}.hero .btn{padding:0 15px}}
 
 /* the map in the corner */
 .mm-big{position:fixed;right:22px;bottom:18px;z-index:10;width:134px;display:none;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 8px 9px;color:var(--ink);text-align:center;font:600 14px/1.1 var(--serif)}
@@ -104,6 +112,10 @@ code{font:.88em var(--mono)}
 .tsteps button[aria-current]{background:color-mix(in srgb,var(--gold) 26%,transparent);box-shadow:-10px 0 0 color-mix(in srgb,var(--gold) 26%,transparent)}
 .tsteps button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 @media (max-width:900px){.tut{grid-template-columns:minmax(0,1fr)}.tut .pic{max-width:600px}}
+
+/* what the store copy doesn't have yet, and the developer route */
+.next{margin-top:clamp(40px,5vw,64px);max-width:44em;border-left:4px solid var(--gold);padding-left:clamp(16px,2vw,26px)}.next h3{font-size:24px}.next p{margin:8px 0;color:var(--ink2)}.next ul{margin:0;padding-left:20px;color:var(--ink2)}.next li{padding:3px 0}
+.code>:not(summary){max-width:none;color:var(--ink)}.code .tut{margin-top:20px}
 
 /* one evening, in numbers */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(32px,6vw,90px);align-items:center}
@@ -177,7 +189,7 @@ footer{background:#17463c;color:#f7f3e8;padding-block:clamp(56px,7vw,96px) 48px;
 .foot p{max-width:32em}.foot h2{font-size:24px;letter-spacing:-.01em;margin-bottom:12px}.foot ul{list-style:none;margin:0;padding:0}.foot li{padding:4px 0}
 .legal{margin-top:40px;padding-top:22px;border-top:1px solid #ffffff38;font-size:15px;color:#dbe3d6;max-width:64em}
 .doc{padding-block:clamp(48px,7vw,96px)}.doc .wrap{max-width:860px}.doc h1{font-size:clamp(38px,5vw,64px);margin-bottom:26px}.doc h2{font-size:30px;margin:44px 0 12px}
-.guide .tut{grid-template-columns:minmax(0,1fr);margin-top:20px}.guide .tut .pic{max-width:600px}.guide .answer{margin-bottom:28px}.guide li{padding:3px 0}.guide .gap{margin-top:56px}
+.guide .tut{grid-template-columns:minmax(0,1fr);margin-top:20px}.guide .tut .pic{max-width:600px}.guide .answer{margin-bottom:28px}.guide .cta{margin:0 0 28px}.guide li{padding:3px 0}.guide .gap{margin-top:56px}
 .crumbs{font-size:15.5px;color:var(--dim);margin-bottom:18px}
 
 /* ── Skies and grounds ─────────────────────────────────────────────────── */
