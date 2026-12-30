@@ -70,11 +70,11 @@ function hero(theme) {
   const waves = [0, 1, 2, 3, 4].map((i) => '<circle class="wave" cx="1236" cy="300" r="6" style="animation-delay:-' + f(i * 1.8) + 's"/>').join('')
   const art = madison().replace(/^<svg[^>]*>/, '').replace(/<title.*?<\/desc>/, '').replace(/<\/svg>$/, '').replace('<g class="rings">', waves + '<g class="rings">')
   const ink = theme === 'light' ? '#14241f' : '#f3efe2'
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 130 1440 660" class="landart s-madison" role="img"><title>Wisc On: what WPR Music plays, in your playlist</title><style>@font-face{font-family:S;font-weight:200 900;src:url(data:font/woff2;base64,' + font + ')}' + colours +
-    '.landart .stars{opacity:' + (theme === 'light' ? 0 : 0.8) + '}.name,.line{font-family:S,Georgia,serif;fill:' + ink + '}.name{font-size:176px;font-weight:680;letter-spacing:-7px}.line{font-size:50px;font-weight:500;letter-spacing:-.6px}' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 130 1440 660" class="landart s-madison" role="img"><title>Play On, Wisconsin: what WPR Music plays, in your playlist</title><style>@font-face{font-family:S;font-weight:200 900;src:url(data:font/woff2;base64,' + font + ')}' + colours +
+    '.landart .stars{opacity:' + (theme === 'light' ? 0 : 0.8) + '}.name,.line{font-family:S,Georgia,serif;fill:' + ink + '}.name{font-size:122px;font-weight:680;letter-spacing:-4.9px}.line{font-size:42px;font-weight:500;letter-spacing:-.5px}' +
     '.wave{fill:none;stroke:' + (theme === 'light' ? '#17463c' : '#ffd36b') + ';stroke-width:3;opacity:0;animation:wave 9s linear infinite}@keyframes wave{0%{r:6px;opacity:0}6%{opacity:.75}100%{r:720px;opacity:0}}.rings{opacity:0}' +
     '.a.move{animation:sail 60s ease-in-out infinite alternate}@keyframes sail{from{transform:translateX(-130px)}to{transform:translateX(170px)}}.glint path{stroke-dasharray:1 1;animation:glint 7s ease-in-out infinite alternate}.glint path:nth-child(3n){animation-delay:-3s}.glint path:nth-child(3n+1){animation-delay:-5s}@keyframes glint{from{stroke-dashoffset:.75}to{stroke-dashoffset:0}}.beacon{animation:beacon 1.8s ease-in-out infinite}@keyframes beacon{50%{opacity:.35}}' +
-    '@media (prefers-reduced-motion:reduce){*{animation:none!important}.rings{opacity:1}}</style><defs><clipPath id="round"><rect y="130" width="1440" height="660" rx="28"/></clipPath></defs><g clip-path="url(#round)">' + art + '</g><text class="name" x="64" y="312">Wisc On</text><text class="line" x="72" y="392">What WPR Music plays,</text><text class="line" x="72" y="452">in your playlist</text></svg>\n'
+    '@media (prefers-reduced-motion:reduce){*{animation:none!important}.rings{opacity:1}}</style><defs><clipPath id="round"><rect y="130" width="1440" height="660" rx="28"/></clipPath></defs><g clip-path="url(#round)">' + art + '</g><text class="name" x="64" y="280">Play On,</text><text class="name" x="64" y="396">Wisconsin</text><text class="line" x="70" y="468">What WPR Music plays,</text><text class="line" x="70" y="520">in your playlist</text></svg>\n'
 }
 
 // ── One click, start to finish ──────────────────────────────────────────────
@@ -88,7 +88,7 @@ function journey() {
   const wire = (x0, x1, y) => '<path class="wire" d="M' + x0 + ' ' + y + 'H' + x1 + '"/>'
   const dot = '<circle r="8" class="gold"/>'
   return picture(476, 'One click, start to finish', r,
-    T(20, 40, 'WPR’s playlist page', 'b', 18) + T(312, 40, 'Wisc On, in your browser', 'b', 18) + T(590, 40, 'TIDAL or Spotify', 'b', 18) +
+    T(20, 40, 'WPR’s playlist page', 'b', 18) + T(312, 40, 'Play On, Wisconsin', 'b', 18) + T(590, 40, 'TIDAL or Spotify', 'b', 18) +
     wire(270, 312, 95) + wire(548, 590, 177) + wire(548, 590, 259) + wire(548, 590, 341) + [62, 144, 226].map((y) => '<path class="wire" d="M430 ' + (y + 66) + 'v16"/>').join('') +
     box(20, 60, 250, 332) + G(r.during(1.4, 4.6), box(20, 60, 250, 90, 'lit')) + T(36, 86, '5:48 PM', 'red b', 14) + T(36, 116, 'Emperor Waltz, Op. 437', 'b', 17) + T(36, 138, 'Pretre, Vienna Philharmonic', 'dim', 14.5) +
     button(206, 66, 56, 'Add') + G(r.on(12.2), button(198, 66, 64, 'Added', 'done')) +
@@ -100,7 +100,7 @@ function journey() {
     box(590, 308, 270, 84) + T(608, 334, 'WPR Drivetime Classics…', 'b', 16) + T(608, 353, '2026-12-29', 'dim', 14) + G(r.on(12, -14), '<circle cx="617" cy="374" r="9" class="disc"/><circle cx="617" cy="374" r="2.5" class="hole"/>' + T(634, 379, 'Kaiser-Walzer, Prêtre', 'b', 15)) +
     G(r.fly(1.8, 2.5, [270, 95], [312, 95]), dot) + G(r.fly(4.5, 4.9, [430, 128], [430, 144]), dot) + G(r.fly(5.5, 6.3, [548, 177], [590, 177]), dot) + G(r.fly(7.3, 8, [590, 259], [548, 259]), dot) + G(r.fly(10.5, 10.9, [430, 292], [430, 308]), dot) + G(r.fly(11.4, 12.1, [548, 341], [590, 341]), dot) +
     G(r.add([[0, 'opacity:0;transform:translate(150px,300px)'], [0.3, 'opacity:1;transform:translate(150px,300px)'], [1.2, 'transform:translate(234px,84px)'], [2.3, 'opacity:1;transform:translate(234px,84px)'], [2.7, 'opacity:0;transform:translate(234px,84px)'], [15, 'opacity:0;transform:translate(234px,84px)']], 'opacity:0;'), cursor) +
-    captions(r, 442, [[0, 'You click Add on a piece WPR played.'], [2.4, 'Wisc On reads the row that’s already on the page.'], [4.8, 'It asks your music service for that recording.'], [7.8, 'Same waltz, same orchestra. Only one has the right conductor.'], [10.8, 'The track lands in that show’s playlist for the day.']]))
+    captions(r, 442, [[0, 'You click Add on a piece WPR played.'], [2.4, 'The extension reads the row that’s already on the page.'], [4.8, 'It asks your music service for that recording.'], [7.8, 'Same waltz, same orchestra. Only one has the right conductor.'], [10.8, 'The track lands in that show’s playlist for the day.']]))
 }
 
 // ── Reading WPR's page ──────────────────────────────────────────────────────
@@ -127,7 +127,7 @@ function page() {
   }
   const note = (y, a, b) => T(230, y, a, 'b', 17) + T(230, y + 22, b, 'dim', 15)
   return picture(476, 'Reading a whole show from WPR’s page', r,
-    T(20, 40, 'The list', 'b', 18) + T(230, 40, 'What Wisc On does', 'b', 18) + T(484, 40, 'What it has read', 'b', 18) +
+    T(20, 40, 'The list', 'b', 18) + T(230, 40, 'What the extension does', 'b', 18) + T(484, 40, 'What it has read', 'b', 18) +
     box(20, 54, 186, total * H + 16) + list + G(slide, box(24, top, 178, SEEN * H, 'frame', 6)) + G(r.during(0.2, 2.6), '<g transform="translate(150 ' + (top + (from + 2.6) * H) + ')">' + cursor + '</g>') +
     note(90, 'Only this window exists.', 'WPR loads a few rows at a time.') + note(160, 'So it scrolls up', 'until another show turns up,') + T(230, 204, 'then back, and down.', 'dim', 15) +
     [['s0', 'Afternoon Classics'], ['s1', 'Drivetime Classics'], ['s2', 'Nighttime Classics']].map(([c, s], i) => box(230, 262 + i * 28, 16, 16, c, 4) + T(256, 276 + i * 28, s, '', 15.5)).join('') +
@@ -170,14 +170,14 @@ const login = (theme) => {
     return '<path class="wire" d="M292 ' + y + 'H588"/><path class="mark" style="stroke:var(--w)" d="' + (out ? 'M578 ' + (y - 8) + 'l9 8l-9 8' : 'M302 ' + (y - 8) + 'l-9 8l9 8') + '"/>' + T(440, y - 30, label, 'mid b', 16.5) + T(440, y - 11, line, 'mid dim', 14.5) + G(r.fly(t, t + 1.5, [a, y], [b, y]), '<circle r="9" class="gold"/>')
   }
   const step = (x, y, t, a, b, mono) => box(x, y, 252, 62) + G(r.during(t, t + 2.2), box(x, y, 252, 62, 'lit')) + T(x + 18, y + 27, a, 'b', 16) + T(x + 18, y + 48, b, 'dim' + (mono ? ' mono' : ''), mono ? 14 : 14.5)
-  return picture(462, 'Logging in without giving Wisc On your password', r,
-    '<g style="--w:' + PALETTE[theme].line + '">' + T(20, 40, 'Wisc On, in your browser', 'b', 18) + T(608, 40, 'TIDAL or Spotify', 'b', 18) +
+  return picture(462, 'Logging in without giving the extension your password', r,
+    '<g style="--w:' + PALETTE[theme].line + '">' + T(20, 40, 'Play On, Wisconsin in your browser', 'b', 18) + T(608, 40, 'TIDAL or Spotify', 'b', 18) +
     step(20, 62, 0.4, 'Makes a secret', 'and keeps it here') + lane(134, 2.4, true, 'A fingerprint of the secret', 'SHA-256, can’t be turned back') +
     step(608, 104, 4, 'Asks you to log in', 'on its own page') + lane(218, 6.2, false, 'A one-time code', 'no use without the secret') +
     step(20, 188, 7.8, 'Has both halves', 'the code and the secret') + lane(302, 9.2, true, 'The code and the secret', 'proves who started the login') +
     step(608, 272, 10.8, 'Checks they match', 'fingerprint against secret') + lane(376, 12, false, 'A login token', 'kept in Chrome’s local storage') +
     step(20, 345, 13, 'Connected', 'and it never saw your password') + '</g>' +
-    captions(r, 436, [[0, 'Your browser starts with a secret nobody else has.'], [4, 'You type your password on their page, not in Wisc On.'], [7.8, 'Only the browser that began the login can finish it.'], [12, 'There’s no Wisc On server in the middle.']]))(theme)
+    captions(r, 436, [[0, 'Your browser starts with a secret nobody else has.'], [4, 'You type your password on their page, not in the extension.'], [7.8, 'Only the browser that began the login can finish it.'], [12, 'There’s no server of mine in the middle.']]))(theme)
 }
 
 // ── Saving ──────────────────────────────────────────────────────────────────

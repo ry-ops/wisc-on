@@ -1,6 +1,6 @@
 # ry-ops project site playbook
 
-How this site is built, and the bar every ry-ops project site on GitHub Pages has to clear. The checklist is carried whole from Rawk On's site, with what Wisc On adds at the end. Copy it whole into the next repo and add to it there.
+How this site is built, and the bar every ry-ops project site on GitHub Pages has to clear. The checklist is carried whole from Rawk On's site, with what Play On, Wisconsin (formerly Wisc On) adds at the end. Copy it whole into the next repo and add to it there.
 
 ## How this site works
 
@@ -240,7 +240,7 @@ Each new site meets every line, or says in its pull request why a line doesn't a
 - **No licence file.** The repository has no LICENSE, so the page says the code is public on GitHub
   and never calls it open source.
 
-**Added by Wisc On**
+**Added by Play On, Wisconsin**
 - [ ] **A page for each thing people search for.** The landing page can't rank for every question. Each guide answers one, opens with the answer, carries its own title, breadcrumb and HowTo, and says something the landing page doesn't.
 - [ ] **Questions live in the README.** The site builds its FAQ from the README's Questions section, so GitHub, the site, llms.txt and the structured data give one answer.
 - [ ] **The page goes somewhere.** Six stops across Wisconsin, each a real place with its own sky and ground colour, and a dot on the state outline that drives between them. Each section's ground continues its picture.

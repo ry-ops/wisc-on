@@ -1,4 +1,4 @@
-/* Wisc On's site. Six stops in Wisconsin, each with its own sky and ground.
+/* The site for Play On, Wisconsin. Six stops in Wisconsin, each with its own sky and ground.
    light-dark() values are left unresolved in the variables, so a section that
    sets color-scheme: dark gets the whole night palette. */
 @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
@@ -37,7 +37,7 @@ code{font:.88em var(--mono)}
 /* header */
 .top{position:sticky;top:0;z-index:20;background:light-dark(#17463c,#0b1a1b);color:#f7f3e8}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:58px;max-width:1600px}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:660 21px/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:660 21px/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}.brand .name span{display:inline-block}
 .brand svg{width:42px;height:42px}
 .by{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600}.by svg{width:17px;height:19px;fill:currentColor}
 .top .by{padding-left:14px;border-left:1px solid #ffffff40;height:24px}
@@ -49,9 +49,9 @@ code{font:.88em var(--mono)}
 .toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 [data-stars]{display:inline-block;min-width:1.4em;font-variant-numeric:tabular-nums}
 .nostars [data-stars],html:not(.js) [data-stars],html:not(.js) .motion,html:not(.js) .toggle,html:not(.js) [data-play]{display:none}
-@media (max-width:1140px){.top nav{display:none}.top .star{margin-left:auto}}
-@media (max-width:620px){.top .by,.top .star{display:none}.top .motion{margin-left:auto}.top .wrap{gap:10px}}
-@media (max-width:370px){.brand{font-size:18px;gap:5px}.brand svg{width:34px;height:34px}.top button{padding:0 8px;font-size:12.5px}}
+@media (max-width:1240px){.top nav{display:none}.top .star{margin-left:auto}}
+@media (max-width:720px){.brand{font-size:18px;line-height:1.05}.brand .name span{display:block}.top .by,.top .star{display:none}.top .motion{margin-left:auto}.top .wrap{gap:10px}}
+@media (max-width:370px){.brand{font-size:16.5px;gap:5px}.brand svg{width:34px;height:34px}.top button{padding:0 8px;font-size:12.5px}}
 
 /* buttons */
 .btn,.replay{font:650 17px/1 var(--sans);display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 22px;border-radius:10px;border:2px solid var(--ink);color:var(--ink);background:none;text-decoration:none;cursor:pointer}

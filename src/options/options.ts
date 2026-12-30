@@ -15,7 +15,7 @@ const META: Record<ProviderId, { label: string; portal: string; host: string; no
     label: 'TIDAL',
     portal: 'https://developer.tidal.com/dashboard',
     host: 'developer.tidal.com',
-    note: "Filled in with Wisc On's own app, so you can go straight to Log in. Change it only to use an app of your own.",
+    note: "Filled in with the extension's own app, so you can go straight to Log in. Change it only to use an app of your own.",
     guide: `${BRAND.repo}/blob/main/docs/setup-tidal.md`,
   },
   spotify: {

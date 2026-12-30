@@ -4,7 +4,7 @@
 // client secret: login is Authorization Code + PKCE, the public-client flow.
 
 export const TIDAL = {
-  // Wisc On's own developer app. Its redirect list holds this extension's
+  // This extension's own developer app. Its redirect list holds this extension's
   // login address, so listeners can log in without making an app.
   clientId: 'F5cpT9cnofITVFJL',
   authorizeUrl: 'https://login.tidal.com/authorize',

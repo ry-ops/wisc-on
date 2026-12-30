@@ -6,7 +6,7 @@ Accepted, 2026-12-29
 
 ## Context
 
-Wisc On is a sibling of [Rawk On](https://github.com/ry-ops/rawk-on), which files songs from The Current into daily TIDAL or Spotify playlists. WPR Music's playlist page looks like the same job, but three things differ.
+Play On, Wisconsin (called Wisc On when this was written) is a sibling of [Rawk On](https://github.com/ry-ops/rawk-on), which files songs from The Current into daily TIDAL or Spotify playlists. WPR Music's playlist page looks like the same job, but three things differ.
 
 **The page.** The playlist is an NPR Cadence widget in an iframe. It is one flat list with no hour or show headings, and only the rows near the viewport exist: 5 to 12 at a time out of 100 or more. Older rows load on reaching the top.
 
