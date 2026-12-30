@@ -231,20 +231,99 @@ export function driftless() {
     '<path class="fence" d="M0 486H1440M0 474H1440' + Array.from({ length: 30 }, (_, i) => 'M' + (12 + i * 49) + ' 464V500').join('') + '"/><path class="floor" d="' + ridge(29, 503, 5).d + '"/>')
 }
 
+// The lake is drawn to one scale. The eye sits 1.12 m above the water, so
+// anything that floats is as large as its distance says: a 5 m canoe out on
+// the lake, and an 80 cm loon half as far away.
+const HORIZON = 336, EYE = 1.12, LENS = 1400
+/** Units to a metre for something whose waterline is drawn at y. */
+const metre = (y) => (y - HORIZON) / EYE
+/** A point x metres right of centre, up metres above the water, z metres away. */
+const spot = (x, up, z) => [W / 2 + (x * LENS) / z, HORIZON + ((EYE - up) * LENS) / z]
+const poly = (...pts) => 'M' + pts.map((p) => p.map(f).join(' ')).join('L') + 'z'
+
+/** Someone sitting in the canoe, facing right, hips at 0 0. The arms and the
+ *  paddle turn together about the shoulder, so the hands never leave it.
+ *  Returns the body, then what passes in front of the hull. */
+function paddler(x, y, who, head, d) {
+  const at = (s) => '<g class="' + who + '" transform="translate(' + x + ' ' + y + ') scale(1.1)">' + s + '</g>'
+  const turn = (s) => '<g transform="translate(2 -36)"><g ' + a('stroke', d, 26) + '><g transform="translate(-2 36)">' + s + '</g></g></g>'
+  return [at(turn('<path class="arm" d="M5 -35L17 -33L25 -40"/>') +
+    '<path class="coat" d="M-12 10C-14 -10 -13 -30 -8 -38C-4 -43 5 -43 8 -38C13 -28 13 -8 13 10z"/><path class="vest" d="M-12.5 6C-14 -10 -12 -28 -8 -37L-3 -40C-4 -30 2 -26 8 -30L10 -34C13 -24 13 -8 12.6 6z"/><path class="strap" d="M-13 -9H12.5"/>' +
+    '<path class="skin" d="M-2 -37V-48H7V-38C4 -35 0 -35 -2 -37z"/><path class="skin" d="M-5 -56C-5 -64 0 -67 5 -67C11 -67 14 -63 14 -58L17 -53.5L14 -52C14 -47 11 -45 7 -45C0 -45 -5 -49 -5 -56z"/><circle class="nose" cx="10" cy="-56" r="1.3"/>' + head), at(turn('<path class="shaft" d="M25 -44L28 4"/><path class="shaft" d="M21.5 -44.5L28.5 -44"/><path class="blade" d="M25.5 0C22.5 7 22.5 21 25.5 30C28 33 31 32 32.5 29C34.5 21 33.5 7 30.5 0z"/><path class="arm" d="M-1 -34L8 -18L25 -18"/><circle class="skin" cx="26.5" cy="-18" r="4"/><circle class="skin" cx="25.2" cy="-40.5" r="3.8"/>'))]
+}
+
+/** Canoe, two paddlers and a dog. 0 0 is the waterline amidships. */
+function canoe() {
+  const brim = '<path class="hair" d="M-5 -58C-6 -50 -5 -47 -2 -46L1 -56z"/><path class="hat" d="M-6 -61C-5 -72 -1 -74 5 -73C11 -74 14 -71 14 -62L21 -60C22 -58 20 -57 17 -57.5L-11 -60C-14 -60.5 -14 -62.5 -11 -62.5z"/><path class="band" d="M-5.5 -62.5L14 -61"/>'
+  const knit = '<path class="hair" d="M-5 -60C-8 -54 -13 -50 -13 -40C-8 -41 -3 -46 -1 -52L2 -58z"/><path class="hat" d="M-6.5 -57C-7 -68 -1 -73 5 -73C12 -73 15 -67 14.5 -60z"/><path class="band" d="M-6 -59L14 -62"/><circle class="pom" cx="3" cy="-75" r="4"/>'
+  const stern = paddler(-116, -17, 'stern', brim, 0), bow = paddler(100, -17, 'bow', knit, -0.35)
+  return '<path class="inside" d="M-184 -38C-130 -31 -70 -29 0 -29S130 -31 184 -38C130 -20 -130 -20 -184 -38z"/>' +
+    '<path class="pack" d="M-72 -6V-34C-72 -40 -68 -42 -62 -42H-44C-38 -42 -36 -38 -36 -34V-6z"/><path class="flap" d="M-73 -34C-73 -41 -68 -43 -62 -43H-44C-38 -43 -35 -40 -35 -34L-37 -28H-71zM-62 -30V-20M-46 -30V-20"/>' +
+    '<g class="dog"><path d="M-2 -6C-3 -26 4 -40 14 -44L28 -40C32 -30 31 -14 30 -6z"/><path d="M12 -44C11 -56 17 -62 25 -61C30 -60 32 -57 34 -54L43 -51C45 -48 43 -44 39 -44L31 -43C27 -38 14 -38 12 -44z"/><path class="ear" d="M14 -58C10 -56 8 -46 11 -41C16 -41 20 -48 20 -57C18 -60 16 -60 14 -58z"/><path class="collar" d="M13 -41C18 -37 24 -37 29 -40"/><circle class="nose" cx="43" cy="-50" r="2.4"/><circle class="nose" cx="29" cy="-54" r="1.5"/></g>' +
+    stern[0] + bow[0] +
+    '<path class="canoe" d="M-194 -46C-150 -29 -80 -23 0 -23S150 -29 194 -46C205 -36 203 -14 184 8H-184C-203 -14 -205 -36 -194 -46z"/><path class="canoes" d="M-199 -17C-150 -9 -80 -7 0 -7S150 -9 199 -17C196 -8 191 0 184 8H-184C-191 0 -196 -8 -199 -17z"/><path class="canoel" d="M-194 -46C-150 -29 -80 -23 0 -23S150 -29 194 -46"/>' + stern[1] + bow[1]
+}
+
+/** A loon riding low, facing right, with a chick on its back. 160 units to a
+ *  metre; 0 0 is the waterline. */
+function loon(chick) {
+  let spots = ''
+  for (const [x0, x1, y, n] of [[-46, 8, -8, 9], [-42, 12, -13, 9], [-33, 14, -18, 8], [-20, 12, -22.5, 6]]) for (let i = 0; i < n; i++) spots += '<rect x="' + f(x0 + ((x1 - x0) * i) / (n - 1)) + '" y="' + f(y - 1.5 * Math.sin((Math.PI * i) / (n - 1))) + '" width="3.4" height="2.6"/>'
+  return (chick ? '<g class="chick"><path d="M-34 -20C-36 -31 -29 -37 -20 -36C-19 -43 -14 -46 -9 -45C-3 -44 -1 -39 -2 -35L3 -32L-3 -31C-4 -26 -6 -22 -8 -19z"/><circle class="eye2" cx="-7" cy="-39.5" r="1.3"/></g>' : '') +
+    '<path class="loon" d="M-66 -7C-56 -13 -40 -24 -10 -26C8 -27 20 -25 27 -24C31 -31 30 -40 32 -48C35 -60 46 -66 56 -63C62 -61 65 -57 67 -53L91 -46C83 -42 74 -42 67 -43C61 -42 58 -38 57 -31C56 -24 60 -18 59 -10C58 -3 54 3 48 5H-50C-58 3 -63 -1 -66 -7z"/>' +
+    '<path class="loonb" d="M57 -31C56 -24 60 -18 59 -10C58 -3 54 3 48 5H-8C18 3 36 -4 43 -16C46 -22 47 -28 47 -31C50 -29 54 -29 57 -31z"/><path class="loonb" d="M-60 -6C-40 0 10 0 34 -8C24 1 0 4 -20 5H-50C-55 3 -58 -1 -60 -6z" opacity=".5"/>' +
+    '<g class="spots">' + spots + '</g><path class="loonw" d="M33 -39L32.5 -33M37 -38L36.5 -31M41 -37L41 -30M45 -36.5L45.5 -30M49 -37L50 -31M53 -38L54 -32.5M47 -44L48 -41M51 -44.5L52 -41.5M55 -45.5L55.5 -42.5"/>' +
+    '<circle class="eye" cx="57" cy="-54" r="3"/><circle class="eye2" cx="57" cy="-54" r="1.2"/>'
+}
+
+/** What floats, with its reflection. They're one group, so they move as one. */
+const afloat = (x, y, s, flip, body) => '<g transform="translate(' + x + ' ' + y + ') scale(' + f(s * 100) / 100 * (flip ? -1 : 1) + ' ' + f(s * 100) / 100 + ')"><g class="under" transform="scale(1 -.72)"><g clip-path="url(#nw-dry)">' + body + '</g></g><g clip-path="url(#nw-dry)">' + body + '</g></g>'
+
+/** The dock runs away from the bank: 1.2 m wide, 40 cm above the water. */
+function dock() {
+  const x0 = 3.3, x1 = 4.5, near = 8.6, far = 22.4, up = 0.4
+  let posts = '', planks = ''
+  for (const z of [far - 0.2, 18.4, 14.8, 11.8, 9.8]) for (const x of z < 12 ? [x0] : [x1, x0]) {
+    const [px, py] = spot(x, 0.62, z), [, foot] = spot(x, 0, z), w = (0.13 * LENS) / z
+    posts += '<path class="post" d="M' + f(px - w / 2) + ' ' + f(py) + 'h' + f(w) + 'V' + f(foot) + 'h-' + f(w) + 'z"/><path class="postr" d="M' + f(px - w / 2) + ' ' + f(foot) + 'h' + f(w) + 'l' + f(w * 0.2) + ' ' + f((foot - py) * 0.6) + 'h-' + f(w * 1.2) + 'z"/>'
+  }
+  for (let z = far - 0.5; z > near; z -= 0.5) { const [ax, ay] = spot(x0, up, z), [bx] = spot(x1, up, z); planks += 'M' + f(ax + 1.5) + ' ' + f(ay) + 'H' + f(bx - 1.5) }
+  const side = poly(spot(x0, up, near), spot(x0, up, far), spot(x0, up - 0.16, far), spot(x0, up - 0.16, near))
+  const end = spot(3.95, up, 21.4), s = f(LENS / 21.4)
+  return '<g class="dock">' + posts + '<path class="deck" d="' + poly(spot(x0, up, near), spot(x0, up, far), spot(x1, up, far), spot(x1, up, near)) + '"/><path class="planks" d="' + planks + '"/><path class="side" d="' + side + '"/></g>' + chair(...end, s) + lantern(...spot(3.36, 0.62, 22.2), f(LENS / 22.2))
+}
+/** A slatted lake chair, seen from its side and looking left over the water. */
+const chair = (x, y, s) => '<g class="chair" transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ')"><path class="chairs" d="M.07 -.2L.36 -.97L.45 -.94L.19 -.14z"/><path d="M-.4 -.38L-.38 -.45L.2 -.24L.46 0H.33L.13 -.15z"/><path d="M-.38 0V-.56H-.3V0z"/><path d="M-.45 -.54H.3V-.61H-.45z"/></g>'
+const lantern = (x, y, s) => '<g transform="translate(' + f(x) + ' ' + f(y) + ')"><circle class="glow" cy="-9" r="' + f(s * 0.9) + '"/><path class="iron" d="M-5 0H5V-3H-5zM-5 -16H5L0 -21zM0 -21V-25"/><rect class="flame" x="-3.8" y="-15" width="7.6" height="12"/></g>'
+
+function reeds(seed, x, y, n, h) {
+  const r = rng(seed)
+  let stems = '', tails = ''
+  for (let i = 0; i < n; i++) {
+    const sx = x + r() * 74, t = h * (0.6 + r() * 0.5), lean = (r() - 0.35) * 26, tx = sx + lean, ty = y - t
+    stems += 'M' + f(sx) + ' ' + y + 'Q' + f(sx + lean * 0.2) + ' ' + f(y - t * 0.6) + ' ' + f(tx) + ' ' + f(ty)
+    if (i % 3 === 0) tails += 'M' + f(tx) + ' ' + f(ty) + 'l' + f(-lean * 0.13) + ' ' + f(h * 0.17)
+  }
+  return '<g class="reeds"><path d="' + stems + '"/><path class="tails" d="' + tails + '"/></g>'
+}
+
 export function northwoods() {
   const h = 560
   const far = ridge(81, 316, 12, { lump: 1.5 })
   const aur = (y, amp, p) => { const top = [], bot = []; for (let x = -40; x <= 1480; x += 40) { const yy = y + Math.sin(x * 0.006 + p) * amp + Math.sin(x * 0.0021 + p * 2) * amp * 1.4; top.push(x + ' ' + f(yy - 110 - 30 * Math.sin(x * 0.011 + p))); bot.unshift(x + ' ' + f(yy)) } return 'M' + top.join('L') + 'L' + bot.join('L') + 'z' }
-  return land('northwoods', h, 'A lake in the Northwoods', 'A loon on a still lake ringed with pines, a dock, a canoe, and northern lights.',
-    '<defs><linearGradient id="aur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="au0"/><stop offset=".75" class="au1"/><stop offset="1" class="au0"/></linearGradient></defs>' +
-    stars(33, 150, 320) + '<g class="aurora"><path fill="url(#aur)" d="' + aur(230, 20, 0.4) + '" ' + a('fade', 0.4, 3) + '/><path fill="url(#aur)" d="' + aur(290, 26, 2.1) + '" ' + a('fade', 1.4, 3) + '/></g>' + orb(1020, 150, 40) +
-    '<path class="far" d="' + far.d + '"/><path id="nw-p" class="mid" d="' + pines(91, 338, { gap: 15, h: 62 }) + '"/><rect class="water" y="336" width="' + W + '" height="230"/><g class="mirror2" transform="translate(0 676) scale(1 -1)"><use href="#nw-p"/></g>' + glints(35, 372, 150, 44) +
-    '<path class="near" d="' + pines(95, 470, { from: -10, to: 250, gap: 40, h: 250, vary: 0.4 }) + pines(97, 470, { from: 1230, to: 1460, gap: 42, h: 230, vary: 0.4 }) + '"/>' +
-    '<path class="near" d="M0 560V462C90 444 190 456 270 486S330 540 380 560zM1440 560V458C1350 440 1260 456 1190 488S1130 540 1090 560z"/>' +
-    '<path class="dock" d="M1196 474L960 440V449L1196 486zM1150 482V524M1080 472V506M1010 460V488M966 452V474"/>' +
-    '<g ' + a('move', 0, 8, '--x:-130px;--y:0px') + '><g transform="translate(700 440)"><g class="ripple"><path d="M-110 26H132M-76 36H96M-150 16H-70M84 15H176"/></g><path class="loon" d="M-74 8C-70 -14 -40 -22 -6 -20C22 -18 34 -22 38 -42C40 -58 52 -66 64 -62C74 -60 76 -52 90 -48L72 -44C64 -40 62 -28 62 -14C62 6 44 18 8 20H-40C-60 20 -72 16 -74 8z"/><path class="loonw" d="M42 -30q9 5 19 1M41 -24q10 5 20 1M-20 -8h5M-32 -4h5M-8 -10h5M-44 2h5M-24 4h5M-10 2h5M4 -8h5M6 4h5M-56 6h5"/><path class="loonb" d="M30 0C24 14 0 20 -20 20H8C36 18 50 10 56 0z"/><circle class="eye" cx="63" cy="-54" r="2.6"/></g></g>' +
-    '<g transform="translate(470 498)"><path class="canoe" d="M-104 -22C-70 -6 70 -6 104 -22C100 4 76 14 0 14S-100 4 -104 -22z"/><path class="canoel" d="M-90 -8C-50 2 50 2 90 -8"/></g>' +
-    '<path class="floor" d="' + ridge(39, 548, 5).d + '"/>')
+  const moon = 900, r = rng(77)
+  let glade = ''
+  for (let i = 0; i < 40; i++) { const u = (i + r()) / 40, w = (8 + 58 * u) * (0.45 + r() * 0.9), at = moon + (r() - 0.5) * (18 + 96 * u); glade += '<path d="M' + f(at - w / 2) + ' ' + f(346 + 196 * u) + 'h' + f(w) + '" ' + a('draw', r() * 2.4, 1.6) + ' pathLength="1"/>' }
+  const boatY = 426, loonY = 504, boat = metre(boatY) / 78, bird = metre(loonY) / 160
+  return land('northwoods', h, 'A lake in the Northwoods', 'Two people and a dog paddle a red canoe toward a dock with a lit lantern and an empty chair. Closer in, a loon carries its chick across the moon’s reflection. Pines ring the lake under the northern lights.',
+    '<defs><linearGradient id="aur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="au0"/><stop offset=".75" class="au1"/><stop offset="1" class="au0"/></linearGradient><radialGradient id="nw-glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".6"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><clipPath id="nw-dry"><rect x="-260" y="-130" width="520" height="130"/></clipPath></defs>' +
+    stars(33, 150, 320) + '<g class="aurora"><path fill="url(#aur)" d="' + aur(230, 20, 0.4) + '" ' + a('fade', 0.4, 3) + '/><path fill="url(#aur)" d="' + aur(290, 26, 2.1) + '" ' + a('fade', 1.4, 3) + '/></g>' + orb(moon, 150, 40) +
+    '<path class="far" d="' + far.d + '"/><path id="nw-p" class="mid" d="' + pines(91, 338, { gap: 15, h: 62 }) + '"/><path class="mid" d="M0 324H1440V338H0z"/><rect class="water" y="336" width="' + W + '" height="230"/><g class="mirror2" transform="translate(0 676) scale(1 -1)"><use href="#nw-p"/><path class="shade" d="M0 324H1440V340H0z"/></g>' + glints(35, 372, 150, 44) + '<g class="glade">' + glade + '</g>' +
+    '<path class="near" d="' + pines(95, 484, { from: -50, to: 170, gap: 58, h: 390, vary: 0.5 }) + pines(97, 490, { from: 1300, to: 1470, gap: 58, h: 380, vary: 0.5 }) + '"/>' +
+    '<path class="near" d="M0 560V436C110 426 210 434 280 468S350 530 400 560z"/>' + dock() + '<path class="near" d="M1440 560V446C1390 442 1310 444 1262 453S1190 510 1130 560z"/>' +
+    '<g ' + a('glide', 0, 26) + '><g ' + a('bob', 0, 3.4) + '>' + afloat(584, boatY, boat, false, canoe()) + '</g><g class="ripple"><path d="M368 429H452M352 435H398M742 429H816M770 435H806M520 432H640"/></g></g>' +
+    '<g ' + a('drift', 0, 19) + '><g class="ripple"><path d="M806 512H1000M838 522H970M770 503H812"/></g><g ' + a('bob', 0.6, 2.6) + '>' + afloat(900, loonY, bird, true, loon(true)) + '</g></g>' +
+    '<path class="floor" d="' + ridge(39, 548, 5).d + '"/>' + reeds(61, 296, 556, 15, 118))
 }
 
 export function apostles() {
