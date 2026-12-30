@@ -2,7 +2,7 @@
 
 import { BRAND } from '../shared/brand.ts'
 import { showPlaylistName } from '../shared/config.ts'
-import { findPiece, type Catalog } from '../shared/match.ts'
+import { findPiece, listedArtists, looksClassical, type Catalog } from '../shared/match.ts'
 import type { Station } from '../shared/stations.ts'
 import type { AddResult, AiredPiece, Album, BlockRequest, BlockResult, Match, Miss, MissReason, Track } from '../shared/types.ts'
 import { ApiError, NeedsAuthError } from './oauth.ts'
@@ -10,7 +10,11 @@ import type { MusicProvider } from './provider.ts'
 import { getDaily, recordAdded, setDaily } from './storage.ts'
 
 /** Who a row credits, for a message about it. */
-export const creditOf = (p: AiredPiece): string => p.composer ?? p.artist ?? ''
+export function creditOf(p: AiredPiece): string {
+  if (!p.artist || looksClassical(p)) return p.composer ?? p.artist ?? ''
+  const names = listedArtists(p)
+  return names.length > 3 ? `${names.slice(0, 2).join(', ')} and others` : names.join(', ') || p.artist
+}
 
 const missOf = (p: AiredPiece, reason: MissReason): Miss => ({ title: p.title, by: creditOf(p), reason })
 
