@@ -48,8 +48,6 @@ Live concerts, Metropolitan Opera matinees and unspecified "excerpts" are always
 
 If WPR names the album, that counts too: it can settle who is playing, and it can stand in for a missing movement.
 
-The store's version 0.1.0 is less strict with jazz: it can pick another recording by the same bandleader. Version 0.1.1 [fixes that](#coming-in-011).
-
 ## Logging in
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/login-dark.svg"><img src="docs/readme/login-light.svg" width="100%" alt="Your browser makes a secret and sends only its fingerprint. You log in on TIDAL’s or Spotify’s own page. Your browser trades the code it gets back, plus the secret, for a login token."></picture>
@@ -81,13 +79,7 @@ Chrome warns that Wisc On can "read your browsing history". That's how Chrome de
 
 It has its own extension ID, so it runs next to Rawk On.
 
-### Coming in 0.1.1
-
-The store has version 0.1.0. The code here is newer, and these changes reach the store with version 0.1.1:
-
-- **Stricter matching for jazz.** Version 0.1.0 can pick another recording by the same bandleader.
-- **Titles with extras.** Version 0.1.0 misses songs like "Peggy Gordon W. The Secret Sisters", which TIDAL calls "Peggy Gordon".
-- **Help in Settings.** What to do when the Add buttons don't show, or when a piece isn't in the playlist.
+The store has version 0.1.1. If you have an earlier one, Chrome updates it on its own.
 
 ### From the code
 
@@ -133,7 +125,7 @@ Thirteen WPR Music shows list their recordings, including Simply Folk, Evening J
 
 ### How much of a show does it find?
 
-I've run three whole shows through TIDAL. It found 12 of 15 pieces from Drivetime Classics on December 29, 2026, 54 of 57 from Simply Folk on December 27, and 34 of 40 from Evening Jazz on December 26. I ran Simply Folk and Evening Jazz with matching fixes that reach the store in version 0.1.1.
+I've run three whole shows through TIDAL. It found 12 of 15 pieces from Drivetime Classics on December 29, 2026, 54 of 57 from Simply Folk on December 27, and 34 of 40 from Evening Jazz on December 26.
 
 ### What if the Add buttons don't show?
 
