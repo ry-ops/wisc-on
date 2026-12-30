@@ -173,10 +173,12 @@ pre{background:#0e1f20;color:#f3efe2;border-radius:10px;padding:18px 20px;overfl
 /* footer */
 footer{background:#17463c;color:#f7f3e8;padding-block:clamp(56px,7vw,96px) 48px;color-scheme:dark}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-bottom:44px;font-size:17px}.share button{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.foot{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:36px 56px}@media (max-width:800px){.foot{grid-template-columns:minmax(0,1fr)}}
+.foot{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:36px 56px}@media (max-width:800px){.foot{grid-template-columns:minmax(0,1fr)}}
 .foot p{max-width:32em}.foot h2{font-size:24px;letter-spacing:-.01em;margin-bottom:12px}.foot ul{list-style:none;margin:0;padding:0}.foot li{padding:4px 0}
 .legal{margin-top:40px;padding-top:22px;border-top:1px solid #ffffff38;font-size:15px;color:#dbe3d6;max-width:64em}
 .doc{padding-block:clamp(48px,7vw,96px)}.doc .wrap{max-width:860px}.doc h1{font-size:clamp(38px,5vw,64px);margin-bottom:26px}.doc h2{font-size:30px;margin:44px 0 12px}
+.guide .tut{grid-template-columns:minmax(0,1fr);margin-top:20px}.guide .tut .pic{max-width:600px}.guide .answer{margin-bottom:28px}.guide li{padding:3px 0}.guide .gap{margin-top:56px}
+.crumbs{font-size:15.5px;color:var(--dim);margin-bottom:18px}
 
 /* ── Skies and grounds ─────────────────────────────────────────────────── */
 .s-madison{--sky1:light-dark(#cfe3df,#0b1b21);--sky2:light-dark(#f7e2b8,#143038);--sky3:light-dark(#f4b98b,#2f4a4a);--orb:light-dark(#fff3cf,#f1ead0);--far:light-dark(#a9bfa4,#15302f);--mid:light-dark(#5f8a6d,#0f2624);--near:light-dark(#17463c,#07161a);--water:light-dark(#7fb0ad,#10313a);--glint:light-dark(#fff6dc,#6b9a9c);--town:light-dark(#c39c86,#1b3638)}
@@ -224,11 +226,22 @@ html[data-theme=dark] .landart .stars,.s-northwoods .landart .stars{opacity:.8}
 
 /* ── Motion ────────────────────────────────────────────────────────────────
    Plain styles are the final frame. Everything below needs .play, which
-   site.js adds once when a picture comes into view. Nothing loops. */
+   site.js adds when a picture comes into view. It starts a tutorial over a few
+   seconds after the end. In a landscape the sun rises once and everything else
+   keeps moving, back and forth so nothing jumps. */
 .a.win,.a.gone,.a.click,.a.cursor{opacity:0}.a.sweep{transform-origin:760px 176px}.a.wing{transform-box:fill-box;transform-origin:50% 100%}.a.draw{stroke-dasharray:1.02}
 .play .a{animation:var(--t) cubic-bezier(.3,.1,.2,1) var(--d) both}
 .play .a.fade{animation-name:fade}.play .a.win{animation-name:win;animation-timing-function:linear}.play .a.gone{animation-name:gone}.play .a.rise{animation-name:rise}.play .a.move{animation-name:move;animation-timing-function:ease-out}.play .a.draw{animation-name:draw}.play .a.ring{animation-name:ring}.play .a.sweep{animation-name:sweep}.play .a.wing{animation-name:wing}.play .a.click{animation-name:click}
 .play .a.cursor{animation-name:var(--k);animation-timing-function:ease-in-out}.play .a.cursor2{animation-name:var(--k);animation-timing-function:ease-in-out}
+
+.play .landart .a.move,.play .landart .a.wing,.play .landart .a.sweep{animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+.play .landart .a.draw{animation-duration:calc(var(--t)*3);animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+.play .landart .a.fade{animation:fade var(--t) ease-out var(--d) both,shimmer 3.5s ease-in-out calc(var(--d) + var(--t)) infinite alternate}
+.play .landart .a.ring{animation:ringing 9.6s linear infinite both}
+.play .landart .a.ring:nth-child(1){animation-delay:0.4s}.play .landart .a.ring:nth-child(2){animation-delay:1.6s}.play .landart .a.ring:nth-child(3){animation-delay:2.8s}.play .landart .a.ring:nth-child(4){animation-delay:4.0s}.play .landart .a.ring:nth-child(5){animation-delay:5.2s}.play .landart .a.ring:nth-child(6){animation-delay:6.4s}.play .landart .a.ring:nth-child(7){animation-delay:7.6s}.play .landart .a.ring:nth-child(8){animation-delay:8.8s}
+.play.away .landart .a{animation-play-state:paused}
+@keyframes ringing{0%{opacity:0;r:4px}15%{opacity:.8}100%{opacity:0;r:470px}}
+@keyframes shimmer{to{opacity:.5}}
 @keyframes fade{from{opacity:0}}
 @keyframes win{0%,100%{opacity:0}3%,97%{opacity:1}}
 @keyframes gone{from{opacity:1}to{opacity:0}}

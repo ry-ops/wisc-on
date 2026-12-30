@@ -20,7 +20,12 @@
   {
    "name": "Drivetime Classics with Jason Heilman",
    "url": "https://www.wpr.org/shows/drivetime-classics-with-jason-heilman",
-   "when": "Weekdays, 4 to 7 p.m."
+   "when": "Weekdays, 4 to 7 p.m.",
+   "tried": {
+    "date": "2026-12-29",
+    "pieces": 15,
+    "found": 12
+   }
   },
   {
    "name": "Nighttime Classics & Specials",
@@ -69,7 +74,12 @@
   {
    "name": "Simply Folk with Síle Shigley",
    "url": "https://www.wpr.org/shows/simply-folk",
-   "when": "Sunday, 5 to 9 p.m."
+   "when": "Sunday, 5 to 9 p.m.",
+   "tried": {
+    "date": "2026-12-27",
+    "pieces": 57,
+    "found": 52
+   }
   }
  ],
  "rarely": [

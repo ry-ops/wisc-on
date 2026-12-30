@@ -1,8 +1,14 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg"><img src="docs/readme/hero-light.svg" width="100%" alt="Wisc On: what WPR Music plays, in your playlist. The Wisconsin State Capitol at sunrise, with a radio mast sending rings across the sky."></picture></h1>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg"><img src="docs/readme/hero-light.svg" width="100%" alt="Wisc On: what WPR Music plays, in your playlist. The Wisconsin State Capitol at sunrise, with a radio mast sending rings across the sky."></picture></p>
 
-A Chrome extension that puts buttons on the [WPR Music playlist](https://www.wpr.org/music/wpr-music-network-playlists). It's the public-radio sibling of [Rawk On](https://github.com/ry-ops/rawk-on), built for a page where the next piece might be a wind quintet, a Coltrane side or a folk song.
+# Wisc On: save WPR Music playlists to TIDAL or Spotify
 
-**[See it work](https://ry-ops.github.io/wisc-on/)**: step through each button, run the matcher in your browser, and play a whole day of WPR Music on one record. There's also a [list of the shows it works with](https://ry-ops.github.io/wisc-on/#shows).
+Wisc On is a free Chrome extension for people who listen to WPR Music, Wisconsin Public Radio's music network. It puts buttons on the [WPR Music playlist](https://www.wpr.org/music/wpr-music-network-playlists) page, and one click saves the recording that aired to a playlist on your own TIDAL or Spotify account.
+
+It's the public-radio sibling of [Rawk On](https://github.com/ry-ops/rawk-on), built for a page where the next piece might be a wind quintet, a Coltrane side or a folk song.
+
+**[See it work](https://ry-ops.github.io/wisc-on/)**: step through each button, run the matcher in your browser, and play a whole day of WPR Music on one record.
+
+**Guides**: [save WPR Music to TIDAL](https://ry-ops.github.io/wisc-on/tidal/) · [save WPR Music to Spotify](https://ry-ops.github.io/wisc-on/spotify/) · [the shows it works with](https://ry-ops.github.io/wisc-on/shows/) · [what's next](ROADMAP.md)
 
 > Version 0.1.0. It works on the live WPR page with TIDAL. Spotify is only tested with a stand-in so far.
 
@@ -75,6 +81,32 @@ npm run build
 3. Connect a service: [TIDAL](docs/setup-tidal.md) or [Spotify](docs/setup-spotify.md). TIDAL needs only a login. Spotify needs a developer app of your own.
 
 It has its own extension ID, so it runs next to Rawk On.
+
+## Questions
+
+### How do I save what WPR Music plays to TIDAL or Spotify?
+
+Install Wisc On in Chrome and connect TIDAL or Spotify. Then open the WPR Music playlist page, point at a piece and click **Add**. Wisc On looks for the recording that aired and puts it in a playlist on your account.
+
+### How do I find out what WPR Music played?
+
+WPR's playlist page lists what aired, with the time, the show and usually the performers. Its Program and date boxes let you look up an earlier broadcast.
+
+### Which WPR shows does it work with?
+
+Thirteen WPR Music shows list their recordings, including Simply Folk, Evening Jazz and Drivetime Classics. Wisc On works from those listings.
+
+### How much of a show does it find?
+
+I've run two whole shows through TIDAL. It found 12 of 15 pieces from Drivetime Classics on December 29, 2026, and 52 of 57 from Simply Folk on December 27, 2026.
+
+### Is it free?
+
+Wisc On is free. The music service isn't: you need a TIDAL subscription, or a Spotify developer app whose owner has Premium.
+
+### Which browsers does it work in?
+
+Chrome on a computer. I haven't tested it in other browsers, and Chrome on a phone doesn't run extensions.
 
 ## Privacy
 

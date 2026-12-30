@@ -5,12 +5,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { JSDOM } from 'jsdom'
-import { EVENING, FAQ, SITE, build } from './build.mjs'
+import { EVENING, FAQ, GUIDES, SITE, build } from './build.mjs'
 import { PIECES, match, readTitle } from './demo-data.ts'
 import { OUT, draw } from './readme.mjs'
 
 const root = new URL('..', import.meta.url).pathname
 let out, html, doc, css
+const PAGES = ['index.html', 'privacy/index.html', ...GUIDES().map((g) => g.path + 'index.html')]
 const page = (p) => readFileSync(join(out, p), 'utf8')
 const files = (d, at = '') => readdirSync(join(d, at)).flatMap((f) => (statSync(join(d, at, f)).isDirectory() ? files(d, join(at, f)) : [join(at, f)]))
 
@@ -64,7 +65,7 @@ describe('what the page says', () => {
     for (const p of ['index.html', 'privacy/index.html', 'llms.txt']) expect(page(p)).toContain('not affiliated with or endorsed by Wisconsin Public Radio')
   })
   it('keeps descriptions short enough to show whole', () => {
-    for (const p of ['index.html', 'privacy/index.html']) expect(new JSDOM(page(p)).window.document.querySelector('meta[name=description]').content.length).toBeLessThanOrEqual(160)
+    for (const p of PAGES) expect(new JSDOM(page(p)).window.document.querySelector('meta[name=description]').content.length).toBeLessThanOrEqual(160)
   })
 })
 
@@ -85,7 +86,7 @@ describe('the demos', () => {
 
 describe('markup', () => {
   it('has one h1, no repeated ids, and no dead anchors', () => {
-    for (const p of ['index.html', 'privacy/index.html', '404.html']) {
+    for (const p of [...PAGES, '404.html']) {
       const d = new JSDOM(page(p)).window.document
       expect(d.querySelectorAll('h1'), p).toHaveLength(1)
       const ids = [...d.querySelectorAll('[id]')].map((e) => e.id)
@@ -102,7 +103,7 @@ describe('markup', () => {
     }
   })
   it('loads nothing from anyone else', () => {
-    for (const p of ['index.html', 'privacy/index.html', '404.html']) {
+    for (const p of [...PAGES, '404.html']) {
       const d = new JSDOM(page(p)).window.document
       expect(d.querySelectorAll('iframe,img[src^=http],script[src^=http],link[rel=stylesheet]')).toHaveLength(0)
       const csp = d.querySelector('meta[http-equiv]').content
@@ -112,8 +113,9 @@ describe('markup', () => {
       expect(csp).toContain('connect-src https://api.github.com;')
     }
   })
-  it('plays each picture once', () => {
-    expect(css).not.toMatch(/infinite/)
+  it('repeats only while a picture is playing and on screen', () => {
+    for (const rule of css.match(/[^{}]*\{[^{}]*infinite[^{}]*\}/g)) expect(rule).toMatch(/\.play \.landart/)
+    expect(css).toContain('.play.away .landart .a{animation-play-state:paused}')
     expect(html).not.toMatch(/repeatCount/)
   })
 })
@@ -140,6 +142,47 @@ describe('colour', () => {
 it('points its addresses at the real site', () => {
   expect(page('sitemap.xml')).toContain('<loc>' + SITE + '</loc>')
   expect(doc.querySelector('link[rel=canonical]').href).toBe(SITE)
+})
+
+describe('search', () => {
+  const dom = (p) => new JSDOM(page(p)).window.document
+  const graph = (d) => JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent)['@graph']
+  it('gives every page its own title, description and address, all in the sitemap', () => {
+    const seen = PAGES.map((p) => {
+      const d = dom(p), url = SITE + p.replace('index.html', '')
+      expect(d.title.length, d.title).toBeLessThanOrEqual(60)
+      expect(d.querySelector('link[rel=canonical]').href).toBe(url)
+      expect(page('sitemap.xml')).toContain('<loc>' + url + '</loc>')
+      return [d.title, d.querySelector('meta[name=description]').content]
+    })
+    for (const i of [0, 1]) expect(new Set(seen.map((s) => s[i])).size).toBe(PAGES.length)
+  })
+  it('shows every step it gives to search engines, and links only to pages that exist', () => {
+    for (const g of GUIDES()) {
+      const d = dom(g.path + 'index.html')
+      for (const how of graph(d).filter((n) => n['@type'] === 'HowTo')) for (const s of how.step) expect(d.body.textContent).toContain(s.text)
+      for (const a of d.querySelectorAll('a[href^="../"]')) {
+        const [path, id] = a.getAttribute('href').slice(3).split('#')
+        const to = path === '' || path.endsWith('/') ? path + 'index.html' : path
+        expect(existsSync(join(out, to)), a.outerHTML).toBe(true)
+        if (id) expect(dom(to).getElementById(id), a.outerHTML).toBeTruthy()
+      }
+    }
+  })
+  it('answers the README’s questions in the README’s words', () => {
+    const readme = readFileSync(join(root, 'README.md'), 'utf8')
+    const asked = readme.split('\n## Questions\n')[1].split('\n## ')[0].match(/^### .+$/gm).map((q) => q.slice(4))
+    expect(asked.length).toBeGreaterThan(4)
+    expect(FAQ.map(([q]) => q)).toEqual(expect.arrayContaining(asked))
+  })
+  it('counts shows and pieces the same everywhere', () => {
+    const { works } = JSON.parse(readFileSync(join(root, 'site/data/shows.json'), 'utf8'))
+    const readme = readFileSync(join(root, 'README.md'), 'utf8')
+    expect(works).toHaveLength(13)
+    expect(readme).toContain('Thirteen WPR Music shows')
+    for (const s of works.filter((w) => w.tried)) expect(readme).toContain(s.tried.found + ' of ' + s.tried.pieces)
+    expect(works.find((w) => w.name.startsWith('Drivetime')).tried).toMatchObject({ pieces: EVENING.pieces, found: EVENING.found })
+  })
 })
 
 describe('the README pictures', () => {

@@ -35,14 +35,27 @@
     }
     tick()
   }
+  // A picture starts over a few seconds after it ends, if it's on screen, and
+  // waits if it isn't. A landscape never ends: its CSS keeps it moving.
+  const HOLD = 3500
+  const again = (fig, run) => {
+    if (fig._run !== run || still()) return
+    if (fig._seen) play(fig)
+    else fig._due = true
+  }
   const play = fig => {
+    fig._due = false
+    fig._run = (fig._run || 0) + 1
     fig.classList.remove('play')
     void fig.offsetWidth
     fig.classList.add('play')
     follow(fig)
+    const run = fig._run, end = Math.max(0, ...anims(fig).map(a => a.effect.getComputedTiming().endTime))
+    if (end && end < Infinity) setTimeout(() => again(fig, run), end + HOLD)
   }
-  const stop = fig => { fig._run = (fig._run || 0) + 1; fig.classList.remove('play'); mark(fig, -1) }
+  const stop = fig => { fig._due = false; fig._run = (fig._run || 0) + 1; fig.classList.remove('play'); mark(fig, -1) }
   const seek = (fig, t) => {
+    fig._due = false
     fig._run = (fig._run || 0) + 1
     fig.classList.add('play')
     anims(fig).forEach(a => { a.pause(); a.currentTime = t * 1000 })
@@ -70,10 +83,11 @@
   }))
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return
-      io.unobserve(e.target)
+      const fig = e.target
+      fig._seen = e.isIntersecting
+      fig.classList.toggle('away', !fig._seen)
       // A step clicked before the picture first played wins.
-      if (!still() && !e.target._run) play(e.target)
+      if (fig._seen && !still() && (!fig._run || fig._due)) play(fig)
     }), { threshold: 0.3 })
     figs.forEach(f => io.observe(f))
   }
@@ -86,7 +100,7 @@
   motion.addEventListener('click', () => {
     root.classList.toggle('still')
     save('motion', root.classList.contains('still') ? 'off' : 'on')
-    if (still()) figs.forEach(stop)
+    figs.forEach(fig => { if (still()) stop(fig); else if (fig._seen) play(fig); else fig._due = true })
     sync()
   })
   sync()
@@ -120,6 +134,9 @@
   // ── The record ────────────────────────────────────────────────────────────
   const rec = d.querySelector('.day')
   if (rec) {
+    // Someone using the record shouldn't have it start over under them.
+    const fig = rec.querySelector('[data-scene]')
+    for (const kind of ['input', 'click']) rec.addEventListener(kind, () => stop(fig))
     const day = JSON.parse(d.getElementById('day-data').textContent)
     const range = rec.querySelector('input[type=range]'), needle = rec.querySelector('.needle')
     const segs = [...rec.querySelectorAll('.seg')]
