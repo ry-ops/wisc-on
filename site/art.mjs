@@ -394,7 +394,7 @@ export function addPiece() {
   const swap = (d, t, label, cls) => '<g ' + a(t ? 'win' : 'fade', d, t || 0.3) + '>' + pill(250, 34, 84, label, cls) + '</g>'
   return scene('s-add', 470, D, [
     [0, 'Point at a piece. Three buttons appear on it.'],
-    [2, 'Click Add. Wisc On searches your music service for that recording.'],
+    [2, 'Click Add. The extension searches your music service for that recording.'],
     [4.4, 'The button turns green, and a note says which recording it added.'],
     [6.2, 'The track is in the playlist for that show and that day.'],
   ], 'Adding one piece', 'The pointer moves to the Emperor Waltz on the WPR Music playlist and clicks Add. The button says Added, and the track arrives in the show’s playlist.',
@@ -416,10 +416,10 @@ export function addShow(show) {
   const ticks = rows.map((r, i) => '<rect x="' + (42 + i * 31.9) + '" y="372" width="26" height="12" rx="3" class="' + (r.n ? 'tick' : 'tickn') + ' a fade" style="--d:' + f(5 + i * 0.2) + 's;--t:.2s"/>').join('')
   return scene('s-show', 480, D, [
     [0, 'Click Add show on any piece from the broadcast.'],
-    [2, 'Wisc On scrolls the list to read the whole show: ' + rows.length + ' pieces here.'],
+    [2, 'The extension scrolls the list to read the whole show: ' + rows.length + ' pieces here.'],
     [4.8, 'It looks each piece up on your service.'],
     [8.4, 'You get the count, and a reason for every piece it left out.'],
-  ], 'Adding a whole show', 'Wisc On scrolls through ' + rows.length + ' pieces of Drivetime Classics, looks each one up, and reports ' + show.found + ' found.',
+  ], 'Adding a whole show', 'Play On, Wisconsin scrolls through ' + rows.length + ' pieces of Drivetime Classics, looks each one up, and reports ' + show.found + ' found.',
     '<defs><clipPath id="sc-clip"><rect x="20" y="84" width="520" height="230"/></clipPath></defs>' + box(20, 20, 520, 300, 'card', 12) + T(40, 56, 'Drivetime Classics', 'b', 20) + pill(428, 32, 96, 'Add show', 'pill2') +
     '<path class="hair" d="M20 84H540"/><g clip-path="url(#sc-clip)"><g transform="translate(0 84)"><g class="a cursor2" style="--d:2s;--t:2.6s;--k:' + id + '">' + list + '</g></g></g>' +
     box(20, 338, 520, 122, 'note', 3) + '<rect x="20" y="338" width="7" height="122" class="noteb"/>' + ticks +
@@ -437,18 +437,18 @@ export function store() {
   const D = 11
   const mini = (x, y, size, r) => box(x, y, size, size, 'icon', r) + '<svg x="' + (x + size * 0.09) + '" y="' + (y + size * 0.09) + '" width="' + f(size * 0.82) + '" height="' + f(size * 0.82) + '" viewBox="0 0 200 200"><path class="iconl" d="' + outline(200, 14) + '"/></svg>'
   return scene('s-store', 470, D, [
-    [0, 'Open Wisc On in the Chrome Web Store and click Add to Chrome.'],
+    [0, 'Open Play On, Wisconsin in the Chrome Web Store and click Add to Chrome.'],
     [2.8, 'Chrome asks if you’re sure. Click Add extension.'],
-    [5.8, 'Wisc On is installed. Chrome keeps it up to date from here.'],
+    [5.8, 'Play On, Wisconsin is installed. Chrome keeps it up to date from here.'],
     [7.2, 'To keep it in your toolbar, click the puzzle piece, then the pin.'],
-  ], 'Adding Wisc On to Chrome', 'On Wisc On’s page in the Chrome Web Store, Add to Chrome is clicked, then Add extension. The puzzle piece and the pin put Wisc On’s icon in the toolbar.',
+  ], 'Adding Play On, Wisconsin to Chrome', 'On its page in the Chrome Web Store, Add to Chrome is clicked, then Add extension. The puzzle piece and the pin put its icon in the toolbar.',
     box(20, 20, 520, 430, 'card', 12) + '<path class="hair" d="M20 64H540"/><circle cx="42" cy="42" r="6" class="dot"/><circle cx="62" cy="42" r="6" class="dot"/><circle cx="82" cy="42" r="6" class="dot"/>' + box(104, 28, 318, 28, 'addr', 14) + T(120, 48, 'chromewebstore.google.com', 'mono', 15) +
     '<path class="off" d="M487 34h7a5 5 0 1 1 9 0h7v7a5 5 0 1 1 0 9v6h-23v-6a5 5 0 1 0 0-9z"/><g ' + a('fade', 9.5, 0.4) + '>' + mini(442, 29, 26, 6) + '</g>' +
-    mini(42, 86, 66, 14) + T(126, 114, 'Wisc On', 'b', 23) + T(126, 140, 'Free · Extension', 'dim', 16) +
+    mini(42, 86, 66, 14) + T(126, 114, 'Play On, Wisconsin', 'b', 19) + T(126, 140, 'Free · Extension', 'dim', 16) +
     '<g ' + a('gone', 5.8, 0.3) + '>' + pill(366, 99, 152, 'Add to Chrome', 'pill') + '</g><g ' + a('fade', 6, 0.3) + '>' + pill(320, 99, 198, 'Remove from Chrome', 'pill2') + '</g>' +
     box(42, 176, 476, 252, 'card2', 10) + box(66, 206, 428, 192, 'card', 4) + '<rect x="66" y="206" width="6" height="192" class="bar"/>' + T(88, 240, waltz.when, 'red b', 17) + T(88, 280, waltz.title, 'serif b', 23) + T(88, 308, waltz.l1, '', 16) + pill(88, 336, 84, 'Add', 'pill') + pill(180, 336, 96, 'Add hour', 'pill2') + pill(284, 336, 98, 'Add show', 'pill2') +
-    '<g ' + a('win', 2.8, 3) + '>' + box(130, 172, 390, 190, 'dark', 12) + T(156, 212, 'Add “Wisc On”?', 'darkt b', 21) + T(156, 244, 'It can:', 'darkt', 16) + T(156, 270, '• Read your browsing history …', 'darkt', 16) + T(300, 325, 'Cancel', 'darkt b', 17, 'text-anchor="middle"') + pill(352, 299, 146, 'Add extension', 'pillw') + '</g>' +
-    '<g ' + a('win', 7.9, 2) + '>' + box(290, 72, 236, 96, 'note', 8) + T(308, 100, 'Extensions', 'b', 17) + mini(308, 118, 28, 6) + T(348, 138, 'Wisc On', '', 17) + '<path class="off" d="M488 116h16v3l-3 2v8l5 5v3h-8.500v9l-1.500 3l-1.500-3v-9h-8.500v-3l5-5v-8l-3-2z"/></g>' +
+    '<g ' + a('win', 2.8, 3) + '>' + box(130, 172, 390, 190, 'dark', 12) + T(156, 212, 'Add “Play On, Wisconsin”?', 'darkt b', 21) + T(156, 244, 'It can:', 'darkt', 16) + T(156, 270, '• Read your browsing history …', 'darkt', 16) + T(300, 325, 'Cancel', 'darkt b', 17, 'text-anchor="middle"') + pill(352, 299, 146, 'Add extension', 'pillw') + '</g>' +
+    '<g ' + a('win', 7.9, 2) + '>' + box(262, 72, 264, 96, 'note', 8) + T(280, 100, 'Extensions', 'b', 17) + mini(280, 118, 28, 6) + T(320, 138, 'Play On, Wisconsin', '', 17) + '<path class="off" d="M488 116h16v3l-3 2v8l5 5v3h-8.500v9l-1.500 3l-1.500-3v-9h-8.500v-3l5-5v-8l-3-2z"/></g>' +
     pointer([[0.5, 300, 330], [1.6, 440, 122], [2.2, 440, 122, true], [4.8, 424, 322, true], [7.4, 498, 48, true], [9, 496, 134, true]], D))
 }
 
@@ -458,28 +458,28 @@ export function install() {
     [0, 'Get the code from GitHub, then run npm install and npm run build.'],
     [3.4, 'Open chrome://extensions and turn on Developer mode.'],
     [6.4, 'Click Load unpacked and choose the dist folder.'],
-    [9, 'Wisc On is in your toolbar.'],
-  ], 'Installing Wisc On from the code', 'A terminal builds the extension. In chrome://extensions, Developer mode is switched on, Load unpacked is clicked, and Wisc On appears.',
+    [9, 'Play On, Wisconsin is in your toolbar.'],
+  ], 'Installing Play On, Wisconsin from the code', 'A terminal builds the extension. In chrome://extensions, Developer mode is switched on, Load unpacked is clicked, and Play On, Wisconsin appears.',
     box(20, 20, 520, 140, 'term', 12) + '<g ' + a('fade', 0.3, 0.2) + '>' + T(42, 58, '$ npm install', 'termt', 18) + '</g><g ' + a('fade', 1.3, 0.2) + '>' + T(42, 92, '$ npm run build', 'termt', 18) + '</g><g ' + a('fade', 2.5, 0.2) + '>' + T(42, 126, '✓ built', 'termg', 18) + '</g>' +
     frame(180, 280, 'chrome://extensions') + T(42, 260, 'Extensions', 'b', 21) + T(384, 259, 'Developer mode', '', 16, 'text-anchor="end"') + box(398, 242, 48, 26, 'off', 13) + '<g ' + a('fade', 5, 0.3) + '>' + box(398, 242, 48, 26, 'on', 13) + '</g><g ' + a('move', 5, 0.3, '--x:-22px;--y:0px') + '><circle cx="433" cy="255" r="9" class="knob"/></g>' +
     '<g ' + a('fade', 5.3, 0.4) + '>' + pill(42, 280, 150, 'Load unpacked', 'pill2') + '</g>' +
     '<g ' + a('win', 7.4, 1.6) + '>' + box(210, 280, 200, 40, 'addr', 8) + T(226, 306, 'wisc-on / dist', 'mono', 16) + '</g>' +
-    '<g ' + a('rise', 9.1, 0.6) + '>' + box(42, 338, 476, 104, 'card2', 10) + box(60, 356, 66, 66, 'icon', 14) + '<svg x="66" y="362" width="54" height="54" viewBox="0 0 200 200"><path class="iconl" d="' + outline(200, 14) + '"/></svg>' + T(146, 386, 'Wisc On', 'b', 20) + T(146, 411, 'Add pieces from the WPR Music page', 'dim', 16) + '</g>' +
+    '<g ' + a('rise', 9.1, 0.6) + '>' + box(42, 338, 476, 104, 'card2', 10) + box(60, 356, 66, 66, 'icon', 14) + '<svg x="66" y="362" width="54" height="54" viewBox="0 0 200 200"><path class="iconl" d="' + outline(200, 14) + '"/></svg>' + T(146, 386, 'Play On, Wisconsin', 'b', 20) + T(146, 411, 'Add pieces from the WPR Music page', 'dim', 16) + '</g>' +
     pointer([[3.6, 200, 420], [4.8, 424, 256, true], [6.8, 116, 302, true], [8, 310, 302, true]], D))
 }
 
 export function tidal() {
   const D = 11
   return scene('s-tidal', 440, D, [
-    [0, 'Click the Wisc On icon, then Settings and login.'],
+    [0, 'Click the extension’s icon, then Settings and login.'],
     [2.6, 'Leave the Client ID as it is, and click Log in to TIDAL.'],
-    [5, 'Approve the login in the tab that opens. You type your password on TIDAL’s page, never in Wisc On.'],
+    [5, 'Approve the login in the tab that opens. You type your password on TIDAL’s page, never in the extension.'],
     [8.2, 'Settings says Connected to TIDAL.'],
-  ], 'Connecting TIDAL', 'In Wisc On’s settings, Log in to TIDAL is clicked, the login is approved in a TIDAL tab, and the settings page says Connected to TIDAL.',
-    frame(20, 400, 'Wisc On settings') + T(46, 106, 'Music service', 'b', 20) + pill(46, 120, 92, 'TIDAL', 'pill') + pill(148, 120, 98, 'Spotify', 'pill2') +
+  ], 'Connecting TIDAL', 'In the extension’s settings, Log in to TIDAL is clicked, the login is approved in a TIDAL tab, and the settings page says Connected to TIDAL.',
+    frame(20, 400, 'Play On, Wisconsin settings') + T(46, 106, 'Music service', 'b', 20) + pill(46, 120, 92, 'TIDAL', 'pill') + pill(148, 120, 98, 'Spotify', 'pill2') +
     T(46, 200, 'Client ID', 'b', 20) + box(46, 214, 330, 42, 'field', 6) + T(62, 241, 'Filled in for you', 'dim', 17) + T(46, 300, 'Connect', 'b', 20) +
     '<g ' + a('gone', 8.2, 0.3) + '>' + T(46, 328, 'Not connected to TIDAL.', '', 18) + pill(46, 344, 166, 'Log in to TIDAL', 'pill') + '</g><g ' + a('fade', 8.4, 0.4) + '>' + T(46, 328, 'Connected to TIDAL.', 'green b', 18) + pill(46, 344, 100, 'Log out', 'pill2') + '</g>' +
-    '<g ' + a('win', 0.3, 2.3) + '><rect x="300" y="60" width="226" height="150" rx="3" class="note"/>' + T(320, 96, 'Wisc On', 'b', 19) + T(320, 124, 'Not connected to TIDAL.', '', 15) + pill(316, 146, 194, 'Settings and login', 'pill2') + '</g>' +
+    '<g ' + a('win', 0.3, 2.3) + '><rect x="300" y="60" width="226" height="150" rx="3" class="note"/>' + T(320, 96, 'Play On, Wisconsin', 'b', 18) + T(320, 124, 'Not connected to TIDAL.', '', 15) + pill(316, 146, 194, 'Settings and login', 'pill2') + '</g>' +
     '<g ' + a('win', 4.9, 3.3) + '>' + box(120, 90, 390, 250, 'dark', 12) + T(150, 134, 'login.tidal.com', 'mono darkt', 16) + T(150, 184, 'Let wisc-on use your', 'darkt b', 21) + T(150, 212, 'TIDAL account?', 'darkt b', 21) + pill(150, 250, 150, 'Continue', 'pillw', 46) + '</g>' +
     pointer([[0.4, 480, 380], [1.6, 412, 168, true], [3.4, 128, 366], [4.2, 128, 366, true], [7, 226, 276, true]], D))
 }
@@ -487,13 +487,13 @@ export function tidal() {
 export function spotify() {
   const D = 13
   return scene('s-spotify', 556, D, [
-    [0, 'In Wisc On’s settings choose Spotify, and copy the login address it shows.'],
+    [0, 'In the extension’s settings choose Spotify, and copy the login address it shows.'],
     [3, 'At developer.spotify.com, create an app. Paste the address under Redirect URIs and tick Web API.'],
     [6.4, 'Under User Management, add the account you listen with.'],
-    [8.4, 'Copy the app’s Client ID into Wisc On and click Save.'],
+    [8.4, 'Copy the app’s Client ID into the extension and click Save.'],
     [10.6, 'Click Log in to Spotify.'],
-  ], 'Connecting Spotify', 'The login address is copied from Wisc On into a new Spotify developer app, and the app’s Client ID is copied back.',
-    box(20, 20, 520, 206, 'card', 12) + T(42, 54, 'Wisc On settings', 'b', 19) + pill(420, 32, 100, 'Spotify', 'pill') + T(42, 92, 'Your app’s login address', '', 16) + box(42, 102, 376, 38, 'field', 6) + T(54, 126, 'https://….chromiumapp.org/', 'mono', 15) + pill(430, 101, 90, 'Copy', 'pill2') +
+  ], 'Connecting Spotify', 'The login address is copied from the extension into a new Spotify developer app, and the app’s Client ID is copied back.',
+    box(20, 20, 520, 206, 'card', 12) + T(42, 54, 'Play On, Wisconsin settings', 'b', 19) + pill(420, 32, 100, 'Spotify', 'pill') + T(42, 92, 'Your app’s login address', '', 16) + box(42, 102, 376, 38, 'field', 6) + T(54, 126, 'https://….chromiumapp.org/', 'mono', 15) + pill(430, 101, 90, 'Copy', 'pill2') +
     T(42, 170, 'Client ID', '', 16) + box(42, 178, 376, 38, 'field', 6) + '<g ' + a('fade', 9.3, 0.3) + '>' + T(54, 203, 'your app’s Client ID', 'mono', 15) + '</g>' + pill(430, 177, 90, 'Save', 'pill2') +
     box(20, 250, 520, 210, 'dark', 12) + T(42, 286, 'developer.spotify.com', 'mono darkt', 16) + T(42, 320, 'Redirect URIs', 'darkt', 16) + box(42, 330, 330, 36, 'darkf', 6) + '<g ' + a('fade', 4.4, 0.3) + '>' + T(54, 354, 'https://….chromiumapp.org/', 'mono darkt', 15) + '</g>' +
     box(392, 334, 26, 26, 'darkf', 5) + T(428, 353, 'Web API', 'darkt', 16) + '<path d="M397 347l6 7l11 -14" pathLength="1" ' + a('draw', 5.6, 0.3) + ' stroke="#5fd38a" stroke-width="3.4" fill="none"/>' +
@@ -513,7 +513,7 @@ export function rowParts() {
     [4.2, 'The composer. A row with one is treated as a work; a row without one is a song.'],
     [5.5, 'The orchestra, the conductor and the soloists. This is what tells one recording from hundreds.'],
     [6.8, 'The album, which settles it when the performers can’t.'],
-  ], 'What Wisc On reads in a row', 'A row from the WPR Music playlist with its air time, show, title, composer, performers and album numbered one to six.',
+  ], 'What the extension reads in a row', 'A row from the WPR Music playlist with its air time, show, title, composer, performers and album numbered one to six.',
     box(70, 70, 420, 300, 'card', 6) + '<rect x="70" y="70" width="8" height="300" class="bar"/>' + T(100, 108, '4:52 PM Dec 29, 2026', 'red b', 18) + T(100, 136, 'Drivetime Classics with Jason Heilman', 'dim i', 17) + T(100, 176, 'Piano Concerto No. 1 in', 'serif b', 24) + T(100, 204, 'b flat minor, Op. 23: III', 'serif b', 24) +
     T(100, 244, 'COMPOSER: Peter Ilyich Tchaikovsky', '', 16) + T(100, 272, 'ENSEMBLES: Chicago Symphony Orch.', '', 16) + T(100, 298, 'CONDUCTOR: Daniel Barenboim', '', 16) + T(100, 324, 'SOLOISTS: Lang Lang, piano', '', 16) + T(100, 352, 'ALBUM: First Piano Concertos', '', 16) +
     n(0, 30, 102, 92, 102) + n(1, 530, 131, 408, 131) + n(2, 30, 190, 92, 190) + n(3, 530, 239, 384, 239) + n(4, 30, 296, 92, 292) + n(5, 530, 347, 332, 347))

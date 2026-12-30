@@ -79,7 +79,10 @@ describe('what the page says', () => {
     expect(next).not.toBe(now)
     expect(doc.querySelector('.next h3')?.textContent).toBe(next && 'Coming in ' + next)
     // Take the section out and these sentences have to go with it.
-    if (!next) expect(readme).not.toMatch(/reach the store in version|is less strict with jazz/)
+    if (!next) expect(readme).not.toMatch(/calls it Wisc On/)
+  })
+  it('uses the old name only to say that it was the old name', () => {
+    for (const p of [...PAGES, '404.html', 'llms.txt']) for (const [said] of page(p).matchAll(/[^.!?>"]*Wisc On[^.!?<"]*/g)) expect(said, p).toMatch(/^Wisc On$|calls it Wisc On|used to be called|the same as Wisc On|was its first name|Wisc On becomes/)
   })
   it('gives the setup guides the login address the store copy has', () => {
     for (const p of ['docs/setup-tidal.md', 'docs/setup-spotify.md']) expect(readFileSync(join(root, p), 'utf8'), p).toContain('https://ookaaacholchidhphlbpaffmphhfljgc.chromiumapp.org/')

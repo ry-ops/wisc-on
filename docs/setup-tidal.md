@@ -1,9 +1,9 @@
 # Connect TIDAL
 
-You need a TIDAL subscription. Wisc On comes with its own TIDAL developer app, so there is nothing to set up:
+You need a TIDAL subscription. The extension comes with its own TIDAL developer app, so there is nothing to set up:
 
-1. [Add Wisc On to Chrome](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc) from the Chrome Web Store.
-2. In Wisc On, open **Settings and login** and choose **TIDAL**.
+1. [Add Play On, Wisconsin to Chrome](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc) from the Chrome Web Store.
+2. Click the extension's icon, open **Settings and login** and choose **TIDAL**.
 3. Click **Log in to TIDAL** and approve the login in the tab that opens.
 
 ## Using your own developer app
@@ -12,7 +12,7 @@ You only need this if you'd rather not use the built-in one.
 
 1. Create an app at <https://developer.tidal.com/dashboard>.
 2. Allow these scopes: `user.read`, `playlists.read`, `playlists.write`, `search.read`.
-3. Paste the app's **Client ID** into Wisc On's settings and click **Save**. Your login address now shows above it.
+3. Paste the app's **Client ID** into the extension's settings and click **Save**. Your login address now shows above it.
 4. Add that address to the app's **Redirect URIs**, with the slash at the end, and save.
 5. Click **Log in to TIDAL**.
 

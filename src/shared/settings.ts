@@ -7,6 +7,8 @@ export interface Settings {
   spotifyClientId: string
 }
 
+/** Named when this was Wisc On. It stays, or an update would forget which
+ *  service people chose and the Client IDs they pasted. */
 export const SETTINGS_KEY = 'wiscOnSettings'
 
 export async function getSettings(): Promise<Settings> {

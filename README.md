@@ -1,10 +1,12 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg"><img src="docs/readme/hero-light.svg" width="100%" alt="Wisc On: what WPR Music plays, in your playlist. The Wisconsin State Capitol at sunrise, with a radio mast sending rings across the sky."></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg"><img src="docs/readme/hero-light.svg" width="100%" alt="Play On, Wisconsin: what WPR Music plays, in your playlist. The Wisconsin State Capitol at sunrise, with a radio mast sending rings across the sky."></picture></p>
 
-# Wisc On: save WPR Music playlists to TIDAL or Spotify
+# Play On, Wisconsin: save WPR Music playlists to TIDAL or Spotify
 
-Wisc On is a free Chrome extension for people who listen to WPR Music, Wisconsin Public Radio's music network. It puts buttons on the [WPR Music playlist](https://www.wpr.org/music/wpr-music-network-playlists) page, and one click saves the recording that aired to a playlist on your own TIDAL or Spotify account.
+Play On, Wisconsin is a free Chrome extension for people who listen to WPR Music, Wisconsin Public Radio's music network. It puts buttons on the [WPR Music playlist](https://www.wpr.org/music/wpr-music-network-playlists) page, and one click saves the recording that aired to a playlist on your own TIDAL or Spotify account.
 
-**[Add Wisc On to Chrome](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc)**, free from the Chrome Web Store. Then [log in to TIDAL](docs/setup-tidal.md) or [connect Spotify](docs/setup-spotify.md).
+**[Add Play On, Wisconsin to Chrome](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc)**, free from the Chrome Web Store. Then [log in to TIDAL](docs/setup-tidal.md) or [connect Spotify](docs/setup-spotify.md).
+
+It used to be called Wisc On. The Chrome Web Store calls it Wisc On until version 0.1.2 is out.
 
 It's the public-radio sibling of [Rawk On](https://github.com/ry-ops/rawk-on), built for a page where the next piece might be a wind quintet, a Coltrane side or a folk song.
 
@@ -26,15 +28,15 @@ Each show gets its own playlist, like `WPR Simply Folk with Sile Shigley - 2026-
 
 ## One click, start to finish
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/journey-dark.svg"><img src="docs/readme/journey-light.svg" width="100%" alt="A piece goes from WPR’s playlist page, through Wisc On in your browser, to a playlist on TIDAL or Spotify, in four steps: read the row, search, check, save."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/journey-dark.svg"><img src="docs/readme/journey-light.svg" width="100%" alt="A piece goes from WPR’s playlist page, through Play On, Wisconsin in your browser, to a playlist on TIDAL or Spotify, in four steps: read the row, search, check, save."></picture>
 
-This is a real one: the Emperor Waltz, aired December 29, 2026. WPR writes the conductor as "Pretre" and the orchestra in English. TIDAL has "Georges Prêtre" and "Wiener Philharmoniker". Wisc On knows they're the same people, and that Mariss Jansons isn't.
+This is a real one: the Emperor Waltz, aired December 29, 2026. WPR writes the conductor as "Pretre" and the orchestra in English. TIDAL has "Georges Prêtre" and "Wiener Philharmoniker". The extension knows they're the same people, and that Mariss Jansons isn't.
 
 ## How it reads WPR's page
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/page-dark.svg"><img src="docs/readme/page-light.svg" width="100%" alt="Wisc On scrolls WPR’s list up until the previous show appears, then down until the next one, collecting all 15 pieces of Drivetime Classics."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/page-dark.svg"><img src="docs/readme/page-light.svg" width="100%" alt="The extension scrolls WPR’s list up until the previous show appears, then down until the next one, collecting all 15 pieces of Drivetime Classics."></picture>
 
-WPR's playlist is one long list with no headings between shows, and only the few rows near your screen exist at any moment. To add a whole show, Wisc On starts at the row you clicked and scrolls both ways until it meets a different show.
+WPR's playlist is one long list with no headings between shows, and only the few rows near your screen exist at any moment. To add a whole show, the extension starts at the row you clicked and scrolls both ways until it meets a different show.
 
 It finds each field by the label a screen reader would use, like "COMPOSER:", because the page's internal names change. If WPR's labels ever change, the buttons disappear instead of guessing.
 
@@ -42,7 +44,7 @@ It finds each field by the label a screen reader would use, like "COMPOSER:", be
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/matcher-dark.svg"><img src="docs/readme/matcher-light.svg" width="100%" alt="Four recordings go through four checks: same piece, same players, all of it, and right length. One passes and is added. The others stop at the check they fail."></picture>
 
-There are hundreds of recordings of "Autumn Leaves" and of Beethoven's Fifth. Wisc On adds one only when the performers or the album match what WPR lists. Otherwise it adds nothing and says why.
+There are hundreds of recordings of "Autumn Leaves" and of Beethoven's Fifth. Play On, Wisconsin adds one only when the performers or the album match what WPR lists. Otherwise it adds nothing and says why.
 
 Live concerts, Metropolitan Opera matinees and unspecified "excerpts" are always left out, since there's no recording of what aired. [ADR 0001](docs/adr/0001-match-works-not-just-songs.md) has the reasoning.
 
@@ -52,7 +54,7 @@ If WPR names the album, that counts too: it can settle who is playing, and it ca
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/login-dark.svg"><img src="docs/readme/login-light.svg" width="100%" alt="Your browser makes a secret and sends only its fingerprint. You log in on TIDAL’s or Spotify’s own page. Your browser trades the code it gets back, plus the secret, for a login token."></picture>
 
-You type your password on TIDAL's or Spotify's page, never in Wisc On. This is a standard login called PKCE, made for apps that can't keep a password of their own. The login token stays in Chrome's storage on your computer.
+You type your password on TIDAL's or Spotify's page, never in the extension. This is a standard login called PKCE, made for apps that can't keep a password of their own. The login token stays in Chrome's storage on your computer.
 
 ## TIDAL or Spotify
 
@@ -63,7 +65,7 @@ You pick one in Settings. The reading and the matching are the same for both. Th
 | | TIDAL | Spotify |
 | --- | --- | --- |
 | Login opens in | A normal tab | Chrome's login window |
-| Developer app | Wisc On's own, already filled in | One you make |
+| Developer app | The extension's own, already filled in | One you make |
 | Results it checks per search | Up to 20 | Up to 10 |
 | Tracks sent at a time | 20 | 100 |
 | New playlists are | Unlisted | Private |
@@ -71,15 +73,21 @@ You pick one in Settings. The reading and the matching are the same for both. Th
 
 ## Install
 
-1. Open [Wisc On in the Chrome Web Store](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc) and click **Add to Chrome**, then **Add extension**.
+1. Open [Play On, Wisconsin in the Chrome Web Store](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc) and click **Add to Chrome**, then **Add extension**.
 2. Connect a service: [TIDAL](docs/setup-tidal.md) or [Spotify](docs/setup-spotify.md). TIDAL needs only a login. Spotify needs a developer app of your own.
 3. Open the [WPR Music playlist](https://www.wpr.org/music/wpr-music-network-playlists), point at a piece and click **Add**. If the page was already open, refresh it first.
 
-Chrome warns that Wisc On can "read your browsing history". That's how Chrome describes the permission it uses to notice when your TIDAL login is done. It keeps no history and sends none anywhere.
+Chrome warns that the extension can "read your browsing history". That's how Chrome describes the permission it uses to notice when your TIDAL login is done. It keeps no history and sends none anywhere.
 
 It has its own extension ID, so it runs next to Rawk On.
 
 The store has version 0.1.1. If you have an earlier one, Chrome updates it on its own.
+
+### Coming in 0.1.2
+
+The code here is ahead of the store copy. What the store copy doesn't have yet:
+
+- **The new name.** Wisc On becomes Play On, Wisconsin in the store, the popup and Settings. Chrome updates it on its own, and your login, your settings and the record of your playlists stay as they are.
 
 ### From the code
 
@@ -100,12 +108,12 @@ npm run build
 **The Add buttons don't show**
 
 1. Point at a piece on the WPR Music playlist. The buttons show only on that piece.
-2. Refresh the WPR page. If it was open when Wisc On was installed or updated, it needs this once.
-3. Still nothing? Open `chrome://extensions`, turn Wisc On off and on again, then refresh the WPR page.
+2. Refresh the WPR page. If it was open when the extension was installed or updated, it needs this once.
+3. Still nothing? Open `chrome://extensions`, turn Play On, Wisconsin off and on again, then refresh the WPR page.
 
 **It says "Already in", but the piece isn't in the playlist**
 
-Wisc On remembers what it added, even if you've removed it since. In Settings, click **Forget playlists** twice, then add the piece again. It goes into a new playlist, and the old one stays.
+The extension remembers what it added, even if you've removed it since. In Settings, click **Forget playlists** twice, then add the piece again. It goes into a new playlist, and the old one stays.
 
 **Login or developer app errors:** see the setup steps for [TIDAL](docs/setup-tidal.md#if-it-doesnt-work) or [Spotify](docs/setup-spotify.md#if-it-doesnt-work).
 
@@ -113,7 +121,7 @@ Wisc On remembers what it added, even if you've removed it since. In Settings, c
 
 ### How do I save what WPR Music plays to TIDAL or Spotify?
 
-Add Wisc On from the Chrome Web Store and connect TIDAL or Spotify. Then open the WPR Music playlist page, point at a piece and click **Add**. Wisc On looks for the recording that aired and puts it in a playlist on your account.
+Add Play On, Wisconsin from the Chrome Web Store and connect TIDAL or Spotify. Then open the WPR Music playlist page, point at a piece and click **Add**. It looks for the recording that aired and puts it in a playlist on your account.
 
 ### How do I find out what WPR Music played?
 
@@ -121,7 +129,7 @@ WPR's playlist page lists what aired, with the time, the show and usually the pe
 
 ### Which WPR shows does it work with?
 
-Thirteen WPR Music shows list their recordings, including Simply Folk, Evening Jazz and Drivetime Classics. Wisc On works from those listings.
+Thirteen WPR Music shows list their recordings, including Simply Folk, Evening Jazz and Drivetime Classics. Play On, Wisconsin works from those listings.
 
 ### How much of a show does it find?
 
@@ -129,11 +137,15 @@ I've run three whole shows through TIDAL. It found 12 of 15 pieces from Drivetim
 
 ### What if the Add buttons don't show?
 
-Point at a piece, since the buttons show only there. If they still don't appear, refresh the WPR page. A page that was open when Wisc On was installed or updated needs that once.
+Point at a piece, since the buttons show only there. If they still don't appear, refresh the WPR page. A page that was open when the extension was installed or updated needs that once.
+
+### Is this the same as Wisc On?
+
+Yes. Wisc On was its first name. It's the same extension, so your login, your settings and your playlists carry over.
 
 ### Is it free?
 
-Wisc On is free. The music service isn't: you need a TIDAL subscription, or a Spotify developer app whose owner has Premium.
+Play On, Wisconsin is free. The music service isn't: you need a TIDAL subscription, or a Spotify developer app whose owner has Premium.
 
 ### Which browsers does it work in?
 

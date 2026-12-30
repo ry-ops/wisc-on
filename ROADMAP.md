@@ -1,18 +1,19 @@
 # Roadmap
 
-What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026.
+What's next for Play On, Wisconsin, in the order I plan to do it. Updated December 30, 2026.
 
 ## Next up
 
-1. **Finish the how-to video.** Wisc On is [in the Chrome Web Store](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc), so add the real store page, then post it. The rest of it is made.
-2. **Add the website to Google Search Console and Bing.**
+1. **Get the new name into the store.** Upload version 0.1.2 and the new listing text and pictures. Once it's live, take the "Coming in 0.1.2" section and the sentence about the old name in the store out of the README.
+2. **Finish the how-to video.** It's [in the Chrome Web Store](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc), so add the real store page, then post it. The rest was made when this was still Wisc On, so check it for the old name first.
+3. **Add the website to Google Search Console and Bing.**
    - Add `https://ry-ops.github.io/wisc-on/` as a site in Search Console and choose the "HTML tag" way to verify it.
    - Put that tag on the site, then submit the sitemap.
    - Do the same in Bing Webmaster Tools.
-3. **Help people find it.**
+4. **Help people find it.**
    - Set the store listing's homepage to the website.
    - Upload a social preview picture in the GitHub repository's settings.
-   - Link to Wisc On from Rawk On's README and from my main site.
+   - Link to Play On, Wisconsin from Rawk On's README and from my main site.
 
 ## Then
 
@@ -29,5 +30,5 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 
 ## Done
 
-- **December 30, 2026:** version 0.1.0 published in the Chrome Web Store, then version 0.1.1, store copy installed and working, store link in the README and on the website, website, animated README, list of shows, Simply Folk run through TIDAL (52 of 57 pieces, then 54 with the title fix), guide pages for TIDAL, Spotify and shows, stricter jazz matching, Evening Jazz run through TIDAL (34 of 40 pieces), help in Settings.
+- **December 30, 2026:** renamed from Wisc On to Play On, Wisconsin, version 0.1.0 published in the Chrome Web Store, then version 0.1.1, store copy installed and working, store link in the README and on the website, website, animated README, list of shows, Simply Folk run through TIDAL (52 of 57 pieces, then 54 with the title fix), guide pages for TIDAL, Spotify and shows, stricter jazz matching, Evening Jazz run through TIDAL (34 of 40 pieces), help in Settings.
 - **December 29, 2026:** version 0.1.0 submitted to the store, first whole show run through TIDAL (Drivetime Classics, 12 of 15 pieces).

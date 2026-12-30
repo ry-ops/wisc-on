@@ -1,6 +1,6 @@
 {
   "name": "wisc-on",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Add pieces from the WPR Music playlist page to a daily TIDAL or Spotify playlist.",
   "type": "module",
