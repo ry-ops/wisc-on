@@ -9,7 +9,7 @@ How this site is built, and the bar every ry-ops project site on GitHub Pages ha
 - `site/build.mjs` writes the pages. `quote(file, text)` stops the build when a sentence the page takes from the docs has changed there.
 - `site/demo-data.ts` and `site/demo.ts` are the matcher and the title reader. They import `src/shared`, so the demo is the extension's own code and can't drift from it.
 - `site/site.js` handles the pictures, the map, the record, the theme and the star count. `site/site.css` is inlined into each page.
-- `site/data/day.json` is what the WPR Music playlist page listed for December 29, 2026, copied that evening. `site/data/wisconsin.json` is the state outline from US Census Bureau boundaries.
+- `site/data/day.json` is what the WPR Music playlist page listed for December 29, 2026, copied that evening. `site/data/shows.json` is which shows list their pieces and when they air, checked against WPR's playlist and show pages on the date inside it. `site/data/wisconsin.json` is the state outline from US Census Bureau boundaries.
 - `site/og.png` is the social card. Run `node site/build.mjs --og /tmp/og.html`, open that in Chrome at 1200x630, and save the screenshot.
 - `site/site.test.mjs` runs with `npm test`.
 

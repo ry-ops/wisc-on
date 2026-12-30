@@ -62,6 +62,8 @@ for (const p of ["'storage', 'identity', 'webNavigation'", 'https://cadence.nprs
 
 const DAY = JSON.parse(readFileSync(join(HERE, 'data/day.json'), 'utf8'))
 export const clock = (m) => ((Math.floor(m / 60) % 12) || 12) + ':' + String(m % 60).padStart(2, '0') + (m < 720 ? ' AM' : ' PM')
+/** Checked against WPR's playlist page and show pages on the date in the file. */
+const WPR = JSON.parse(readFileSync(join(HERE, 'data/shows.json'), 'utf8'))
 const SHOWS = [...new Set(DAY.map((p) => p.show))]
 /** Tried against TIDAL on 29 December 2026: 12 of 15 pieces, 18 tracks. */
 const LEFT_OUT = ['Violin Concerto in B Flat Major, Op. 3 No. 5', 'Six Italian Dance Tunes', 'Dolly, Op. 56 (excerpts)']
@@ -119,6 +121,13 @@ async function matcher() {
   return '<div class="matcher"><fieldset class="picks"><legend>Pick a piece from December 29, 2026</legend>' + PIECES.map((p, i) => '<label><input type="radio" name="piece" value="' + p.id + '"' + (i ? '' : ' checked') + '><span>' + esc(p.label) + '</span></label>').join('') + '</fieldset>' + panels.join('') + '</div>'
 }
 const table = (cap, heads, rows) => '<table><caption>' + cap + '</caption><thead><tr>' + heads.map((h) => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.map(([a, b]) => '<tr><th scope="row">' + a + '</th><td>' + b + '</td></tr>').join('') + '</tbody></table>'
+const showLink = (s) => '<a href="' + esc(s.url) + '">' + esc(s.name) + '</a>'
+function shows() {
+  return '<div class="gap" id="shows"><h3>Which shows can I use it on?</h3><p class="showlede">WPR Music keeps one playlist page for all its shows, and that’s the page Wisc On works on. Use the Program and date boxes at the top to find a show.</p><div class="cta"><a class="btn on" href="' + WPR.playlist + '">Open the WPR Music playlist</a></div><div class="two showlists">' +
+    table('Shows that list their recordings', ['Show', 'When it airs'], WPR.works.map((s) => [showLink(s), esc(s.when) + (s.listed ? (s.when.endsWith('.') ? '' : '.') + ' Look for “' + esc(s.listed) + '” on the playlist.' : '')])) +
+    '<div>' + table('Shows it can’t do much with', ['Show', 'Why'], WPR.rarely.map((s) => [showLink(s), esc(s.why)])) +
+    '<p class="small" style="margin-top:24px">I checked what each show lists, and its times, on December 30, 2026. So far I’ve only run one whole show through TIDAL, Drivetime Classics. If another one trips it up, <a href="' + REPO + '/issues">tell me</a>.</p></div></div></div>'
+}
 const cap1 = (s) => s[0].toUpperCase() + s.slice(1)
 
 // ── The landing page ────────────────────────────────────────────────────────
@@ -139,10 +148,10 @@ async function landing() {
     howto('howto-add', 'Add one piece from WPR Music to a playlist', ADD), howto('howto-show', 'Add a whole WPR Music show to a playlist', SHOW), howto('howto-install', 'Install Wisc On from the code', INSTALL), howto('howto-tidal', 'Connect Wisc On to TIDAL', TIDAL), howto('howto-spotify', 'Connect Wisc On to Spotify', SPOTIFY)]
 
   const hero = '<section class="hero s-madison" id="top" data-stop="Madison"><div class="wrap"><h1>What WPR Music plays, in your playlist</h1><p class="lede">Wisc On is a Chrome extension. Point at a piece on the WPR Music playlist page, click Add, and the recording that aired goes into your TIDAL or Spotify playlist.</p><div class="cta"><a class="btn on" href="#buttons">See how it works</a><a class="btn" href="#tutorials">Set it up</a></div><p class="small">Version ' + VERSION + ' is in review at the Chrome Web Store. Until it’s there, you can install it from the code.</p></div>' + view('madison', art.madison()) + '</section>'
-  const about = '<section class="ground" id="what"><div class="wrap about"><div><h2>What is Wisc On?</h2><p class="answer">It’s a way to keep what you hear on WPR Music. It puts buttons on the station’s playlist page. Each show gets its own playlist for the day it aired, and nothing is added twice.</p><ul class="tally"><li><b>' + EVENING.pieces + '</b><span>pieces aired</span></li><li><b>' + EVENING.found + '</b><span>found on TIDAL</span></li><li><b>' + EVENING.tracks + '</b><span>tracks added</span></li></ul><p class="small">That was Drivetime Classics with Jason Heilman on December 29, 2026, added with one click. Two pieces weren’t on TIDAL, and one aired as excerpts without saying which.</p></div><figure class="pic" id="s-hero" data-scene>' + art.heroCard(HERO) + '</figure></div></section>'
+  const about = '<section class="ground" id="what"><div class="wrap about"><div><h2>What is Wisc On?</h2><p class="answer">It’s a way to keep what you hear on WPR Music. It puts buttons on the station’s playlist page. Each show gets its own playlist for the day it aired, and nothing is added twice. <a href="#shows">See which shows it works with</a>.</p><ul class="tally"><li><b>' + EVENING.pieces + '</b><span>pieces aired</span></li><li><b>' + EVENING.found + '</b><span>found on TIDAL</span></li><li><b>' + EVENING.tracks + '</b><span>tracks added</span></li></ul><p class="small">That was Drivetime Classics with Jason Heilman on December 29, 2026, added with one click. Two pieces weren’t on TIDAL, and one aired as excerpts without saying which.</p></div><figure class="pic" id="s-hero" data-scene>' + art.heroCard(HERO) + '</figure></div></section>'
 
-  const buttons = stop(1, 'door', 'How do I add what I just heard?', 'Open the WPR Music playlist and point at a piece. Three buttons appear: Add for that piece, Add hour for what the show played that hour, and Add show for the whole broadcast.', art.door(),
-    tutorial(ADD, 'Add one piece', 'If it’s a symphony, you get every movement. Click a step to see that moment.') + tutorial(SHOW, 'Add a whole show', 'This is the real list from that December evening. Green means found, outlined means left out. Wisc On’s own words at the end: “' + esc(SUMMARY) + '”'))
+  const buttons = stop(1, 'door', 'How do I add what I just heard?', 'Open the <a href="' + WPR.playlist + '">WPR Music playlist</a> and point at a piece. Three buttons appear: Add for that piece, Add hour for what the show played that hour, and Add show for the whole broadcast.', art.door(),
+    tutorial(ADD, 'Add one piece', 'If it’s a symphony, you get every movement. Click a step to see that moment.') + tutorial(SHOW, 'Add a whole show', 'This is the real list from that December evening. Green means found, outlined means left out. Wisc On’s own words at the end: “' + esc(SUMMARY) + '”') + shows())
   const matching = stop(2, 'milwaukee', 'How does it find the right recording?', 'It checks who is playing. There are hundreds of recordings of Beethoven’s Fifth, and Wisc On adds one only when the performers or the album match what WPR lists.', art.milwaukee(),
     tutorial(SIGNAL, 'From the page to your playlist', '') + '<div class="gap"><h3>Try the matcher</h3><p style="max-width:40em;margin-top:12px">This is the extension’s own matching code, running in your browser. The rows are from WPR’s page and the albums are listed the way TIDAL lists them. Nothing is sent anywhere.</p>' + await matcher() + '</div>' +
     '<div class="gap">' + table('What does it say when it leaves a piece out?', ['It says', 'What that means'], [
@@ -177,7 +186,7 @@ function privacy() {
 }
 const lost = () => head({ title: 'Page not found | Wisc On', desc: 'That page isn’t here.', index: false, scripts: false }).replace(/(href|url)(="|\()(fonts|icon|site\.web|llms)/g, '$1$2/wisc-on/$3') + '<body><main id="main" class="doc s-northwoods deep" style="background:var(--sky1);color:var(--ink);min-height:100svh"><div class="wrap"><h1>You’ve driven off the map</h1><p class="answer">There’s no page here. <a href="/wisc-on/">Go back to Madison</a>.</p></div>' + art.northwoods() + '</main></body></html>'
 
-const llms = () => '# Wisc On\n\n> ' + DESC + '\n\nVersion ' + VERSION + ', in review at the Chrome Web Store. Made by ry-ops (' + HOME + '). ' + UNOFFICIAL + '\n\n## Links\n\n- [Site](' + SITE + ')\n- [Code](' + REPO + ')\n- [Privacy policy](' + SITE + 'privacy/)\n- [Everything in one file](' + SITE + 'llms-full.txt)\n- [One broadcast day and the reasons, as JSON](' + SITE + 'wisc-on.json)\n\n## Questions\n\n' + FAQ.map(([q, a]) => '### ' + q + '\n\n' + plain(a) + '\n').join('\n')
+const llms = () => '# Wisc On\n\n> ' + DESC + '\n\nVersion ' + VERSION + ', in review at the Chrome Web Store. Made by ry-ops (' + HOME + '). ' + UNOFFICIAL + '\n\n## Links\n\n- [Site](' + SITE + ')\n- [Code](' + REPO + ')\n- [Privacy policy](' + SITE + 'privacy/)\n- [Everything in one file](' + SITE + 'llms-full.txt)\n- [One broadcast day and the reasons, as JSON](' + SITE + 'wisc-on.json)\n\n## Shows\n\nIt works on one page, the [WPR Music playlist](' + WPR.playlist + ').\n\nShows that list their recordings:\n\n' + WPR.works.map((s) => '- ' + s.name + ': ' + s.when + (s.listed ? ' Listed as ' + s.listed + '.' : '')).join('\n') + '\n\nShows it can’t do much with:\n\n' + WPR.rarely.map((s) => '- ' + s.name + ': ' + s.why).join('\n') + '\n\n## Questions\n\n' + FAQ.map(([q, a]) => '### ' + q + '\n\n' + plain(a) + '\n').join('\n')
 const full = () => llms() + '\n' + [R, TD, SP, A, P].map((p) => '\n---\n\nFrom ' + p + '\n\n' + read(p).trim() + '\n').join('')
 
 /** The social card. Draw it again when the hero changes:
@@ -194,7 +203,7 @@ export async function build(out) {
   put('404.html', lost())
   put('llms.txt', llms())
   put('llms-full.txt', full())
-  put('wisc-on.json', JSON.stringify({ name: 'Wisc On', version: VERSION, site: SITE, repository: REPO, publisher: 'ry-ops', note: UNOFFICIAL, evening: { show: DRIVE[0].show, date: '2026-12-29', ...EVENING }, reasons: Object.fromEntries(['not-found', 'other-recording', 'incomplete', 'too-long', 'excerpts', 'live', 'unnamed', 'failed'].map((r) => [r, reasonText(r, 'TIDAL')])), day: DAY }, null, 1) + '\n')
+  put('wisc-on.json', JSON.stringify({ name: 'Wisc On', version: VERSION, site: SITE, repository: REPO, publisher: 'ry-ops', note: UNOFFICIAL, evening: { show: DRIVE[0].show, date: '2026-12-29', ...EVENING }, reasons: Object.fromEntries(['not-found', 'other-recording', 'incomplete', 'too-long', 'excerpts', 'live', 'unnamed', 'failed'].map((r) => [r, reasonText(r, 'TIDAL')])), shows: WPR, day: DAY }, null, 1) + '\n')
   put('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n')
   put('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', 'privacy/'].map((p) => '<url><loc>' + SITE + p + '</loc><lastmod>' + UPDATED + '</lastmod></url>').join('') + '</urlset>\n')
   put('site.webmanifest', JSON.stringify({ name: 'Wisc On', short_name: 'Wisc On', start_url: './', display: 'browser', background_color: '#f7f3e8', theme_color: '#17463c', icons: [{ src: 'icon-128.png', sizes: '128x128', type: 'image/png' }, { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }] }) + '\n')

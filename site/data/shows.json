@@ -1,0 +1,102 @@
+{
+ "checked": "2026-12-30",
+ "playlist": "https://www.wpr.org/music/wpr-music-network-playlists",
+ "works": [
+  {
+   "name": "Morning Classics with Ezra Wall",
+   "url": "https://www.wpr.org/shows/morning-classics",
+   "when": "Weekdays, 6 to 10 a.m."
+  },
+  {
+   "name": "Midday Classics with Stephanie Elkins",
+   "url": "https://www.wpr.org/shows/midday",
+   "when": "Weekdays, 10 a.m. to 1 p.m."
+  },
+  {
+   "name": "Afternoon Classics with Lori Skelton",
+   "url": "https://www.wpr.org/shows/afternoon-classics",
+   "when": "Weekdays, 1 to 4 p.m."
+  },
+  {
+   "name": "Drivetime Classics with Jason Heilman",
+   "url": "https://www.wpr.org/shows/drivetime-classics-with-jason-heilman",
+   "when": "Weekdays, 4 to 7 p.m."
+  },
+  {
+   "name": "Nighttime Classics & Specials",
+   "url": "https://www.wpr.org/shows/nightime-classics-specials",
+   "when": "Monday to Thursday, 7:30 to 11 p.m., and Friday, 7:30 to 8 p.m."
+  },
+  {
+   "name": "Overnight Classics",
+   "url": "https://www.wpr.org/shows/overnight-classics",
+   "when": "Most nights until 6 a.m.",
+   "listed": "Classical 24"
+  },
+  {
+   "name": "Saturday Morning Classics",
+   "url": "https://www.wpr.org/shows/saturday-morning-classics",
+   "when": "Saturday, 6 to 9 a.m.",
+   "listed": "Classical 24"
+  },
+  {
+   "name": "Sunday Morning Classics",
+   "url": "https://www.wpr.org/shows/sunday-morning-classics",
+   "when": "Sunday, 6 a.m. to noon",
+   "listed": "Classical 24"
+  },
+  {
+   "name": "Evening Jazz",
+   "url": "https://www.wpr.org/shows/jazz-network",
+   "when": "Friday and Saturday, 9 p.m. to 1 a.m.",
+   "listed": "Jazz Network"
+  },
+  {
+   "name": "Classics by Request with Ruthanne Bessman",
+   "url": "https://www.wpr.org/shows/classics-request",
+   "when": "Saturday, 9 a.m. to 1 p.m."
+  },
+  {
+   "name": "Saturday Afternoon Classics",
+   "url": "https://www.wpr.org/shows/saturday-classical-music",
+   "when": "Saturday, 3 to 5 p.m."
+  },
+  {
+   "name": "The River Flows with Ava Kuredjian",
+   "url": "https://www.wpr.org/shows/the-river-flows-with-ava-kuredjian",
+   "when": "Saturday, 5 to 9 p.m."
+  },
+  {
+   "name": "Simply Folk with Síle Shigley",
+   "url": "https://www.wpr.org/shows/simply-folk",
+   "when": "Sunday, 5 to 9 p.m."
+  }
+ ],
+ "rarely": [
+  {
+   "name": "Wisconsin Classical with Lori Skelton",
+   "url": "https://www.wpr.org/shows/wisconsin-classical",
+   "why": "These are concert recordings by Wisconsin musicians. WPR names no album for most of them, so a match is unlikely."
+  },
+  {
+   "name": "The Metropolitan Opera",
+   "url": "https://www.wpr.org/shows/metropolitan-opera",
+   "why": "Live matinees are always left out."
+  },
+  {
+   "name": "Jazz Night in America",
+   "url": "https://www.wpr.org/shows/jazz-night-america",
+   "why": "The playlist page lists no pieces for it."
+  },
+  {
+   "name": "From the Top",
+   "url": "https://www.wpr.org/shows/from-the-top",
+   "why": "The playlist page lists no pieces for it."
+  },
+  {
+   "name": "Chapter A Day",
+   "url": "https://www.wpr.org/shows/chapter-a-day",
+   "why": "It’s a book reading, and the page lists no pieces for it."
+  }
+ ]
+}
