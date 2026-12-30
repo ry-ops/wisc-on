@@ -4,14 +4,13 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 
 ## Next up
 
-1. **Rerun Simply Folk with the title fix.** The first run found 52 of 57 pieces. The fix for "(Bonus Track)" and "W. The Secret Sisters" should add two more.
-2. **Get version 0.1.0 through Chrome Web Store review.** It was submitted on December 29, 2026. Once it's approved:
+1. **Get version 0.1.0 through Chrome Web Store review.** It was submitted on December 29, 2026. Once it's approved:
    - Install the store copy and log in to TIDAL with it. The store copy has a different extension ID, so this login hasn't been tested yet.
    - Put the store link in the README and on the website, in place of "in review" and the build steps.
-3. **Submit version 0.1.1.** It carries the title fix and a troubleshooting section in Settings, which 0.1.0 doesn't have.
+2. **Submit version 0.1.1.** It carries the title fix and a troubleshooting section in Settings, which 0.1.0 doesn't have.
    - Raise the version in `package.json`, then run `npm run pack`.
    - Upload the new zip in the store dashboard, and set the listing's homepage to the website.
-4. **Help people find it.**
+3. **Help people find it.**
    - Add the website to Google Search Console and Bing Webmaster Tools, and submit its sitemap in both.
    - Upload a social preview picture in the GitHub repository's settings.
    - Link to Wisc On from Rawk On's README and from my main site.
@@ -31,5 +30,5 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 
 ## Done
 
-- **December 30, 2026:** website, animated README, list of shows, first Simply Folk run, title fix, guide pages for TIDAL, Spotify and shows.
+- **December 30, 2026:** website, animated README, list of shows, Simply Folk run through TIDAL (52 of 57 pieces, then 54 with the title fix), guide pages for TIDAL, Spotify and shows.
 - **December 29, 2026:** version 0.1.0 submitted to the store, first whole show run through TIDAL (Drivetime Classics, 12 of 15 pieces).
