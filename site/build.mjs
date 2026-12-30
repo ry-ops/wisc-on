@@ -124,12 +124,14 @@ async function matcher() {
 }
 const table = (cap, heads, rows) => '<table><caption>' + cap + '</caption><thead><tr>' + heads.map((h) => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.map(([a, b]) => '<tr><th scope="row">' + a + '</th><td>' + b + '</td></tr>').join('') + '</tbody></table>'
 const TRIED = WPR.works.filter((s) => s.tried)
+const LIST = new Intl.ListFormat('en-US')
+const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][TRIED.length] ?? TRIED.length
 const showLink = (s) => '<a href="' + esc(s.url) + '">' + esc(s.name) + '</a>'
 function shows() {
   return '<div class="gap" id="shows"><h3>Which shows can I use it on?</h3><p class="showlede">WPR Music keeps one playlist page for all its shows, and that’s the page Wisc On works on. Use the Program and date boxes at the top to find a show.</p><div class="cta"><a class="btn on" href="' + WPR.playlist + '">Open the WPR Music playlist</a></div><div class="two showlists">' +
     table('Shows that list their recordings', ['Show', 'When it airs'], WPR.works.map((s) => [showLink(s), esc(s.when) + (s.listed ? (s.when.endsWith('.') ? '' : '.') + ' Look for “' + esc(s.listed) + '” on the playlist.' : '')])) +
     '<div>' + table('Shows it can’t do much with', ['Show', 'Why'], WPR.rarely.map((s) => [showLink(s), esc(s.why)])) +
-    '<p class="small" style="margin-top:24px">I checked what each show lists, and its times, on December 30, 2026. So far I’ve run two whole shows through TIDAL: ' + TRIED.map((s) => s.name.replace(/ with .*/, '') + ' (' + s.tried.found + ' of ' + s.tried.pieces + ' pieces)').join(' and ') + '. If another one trips it up, <a href="' + REPO + '/issues">tell me</a>.</p></div></div></div>'
+    '<p class="small" style="margin-top:24px">I checked what each show lists, and its times, on December 30, 2026. So far I’ve run ' + COUNT + ' whole shows through TIDAL: ' + LIST.format(TRIED.map((s) => s.name.replace(/ with .*/, '') + ' (' + s.tried.found + ' of ' + s.tried.pieces + ' pieces)')) + '. If another one trips it up, <a href="' + REPO + '/issues">tell me</a>.</p></div></div></div>'
 }
 const cap1 = (s) => s[0].toUpperCase() + s.slice(1)
 
@@ -198,7 +200,7 @@ function guide(g) {
 const steps = (id, name, list) => ({ '@type': 'HowTo', '@id': '#' + id, name, step: list.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })) })
 /** The table under "If it doesn't work" in a setup doc. */
 const fixes = (path) => table('What if it doesn’t work?', ['What you see', 'What to do'], read(path).split("## If it doesn't work")[1].trim().split('\n').slice(2).map((l) => l.split('|').slice(1, 3).map((c) => inline(c.trim()))))
-const RESULTS = TRIED.map((s) => s.tried.found + ' of ' + s.tried.pieces + ' pieces from ' + s.name.replace(/ with .*/, '')).join(', and ')
+const RESULTS = LIST.format(TRIED.map((s) => s.tried.found + ' of ' + s.tried.pieces + ' pieces from ' + s.name.replace(/ with .*/, '')))
 const REVIEW = 'Version ' + VERSION + ' is in review at the Chrome Web Store. Until it’s there, <a href="../#tutorials">install it from the code</a>.'
 
 export const GUIDES = () => [
@@ -207,7 +209,7 @@ export const GUIDES = () => [
     answer: 'Install Wisc On in Chrome and log in to TIDAL once. Then click Add next to any piece on the <a href="' + WPR.playlist + '">WPR Music playlist</a>, and the recording that aired goes into a playlist on your TIDAL account.',
     graph: [steps('connect', 'Connect Wisc On to TIDAL', TIDAL.steps.map(([, t]) => t)), steps('add', 'Add a piece from WPR Music to TIDAL', ADD.steps.map(([, t]) => t))],
     body: '<h2>What do I need?</h2><ul><li>Chrome on a computer.</li><li>A TIDAL subscription. There’s no developer app to set up.</li><li>Wisc On. ' + REVIEW + '</li></ul><h2>How do I connect TIDAL?</h2>' + tutorial(TIDAL, 'Log in once', '') + '<h2>How do I add what I heard?</h2>' + tutorial(ADD, 'Point, then click Add', 'Add hour and Add show do the same for more of the broadcast.') +
-      '<h2>What ends up in my account?</h2><p>One playlist for each show and day, with a name like <code>WPR Simply Folk with Sile Shigley - 2026-12-27</code>. TIDAL calls these playlists unlisted: anyone who has the link can open one. Nothing is added twice.</p><h2>How much does it find on TIDAL?</h2><p>I’ve run two whole shows: it found ' + RESULTS + '. For each piece it leaves out, it says why.</p><div class="gap">' + fixes(TD) + '</div>' },
+      '<h2>What ends up in my account?</h2><p>One playlist for each show and day, with a name like <code>WPR Simply Folk with Sile Shigley - 2026-12-27</code>. TIDAL calls these playlists unlisted: anyone who has the link can open one. Nothing is added twice.</p><h2>How much does it find on TIDAL?</h2><p>I’ve run ' + COUNT + ' whole shows: it found ' + RESULTS + '. For each piece it leaves out, it says why.</p><div class="gap">' + fixes(TD) + '</div>' },
   { path: 'spotify/', crumb: 'Spotify', title: 'How to save WPR Music to Spotify | Wisc On', h1: 'How to save WPR Music to a Spotify playlist',
     desc: 'Save what Wisconsin Public Radio’s music network plays to a Spotify playlist: the free developer app you need, how to connect it, and common errors.',
     answer: 'Install Wisc On in Chrome, make a free Spotify developer app, and paste its Client ID into Wisc On’s settings. Then click Add next to a piece on the <a href="' + WPR.playlist + '">WPR Music playlist</a>, and it goes into a playlist on your Spotify account.',

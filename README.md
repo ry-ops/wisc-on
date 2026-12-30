@@ -112,7 +112,7 @@ Thirteen WPR Music shows list their recordings, including Simply Folk, Evening J
 
 ### How much of a show does it find?
 
-I've run two whole shows through TIDAL. It found 12 of 15 pieces from Drivetime Classics on December 29, 2026, and 54 of 57 from Simply Folk on December 27, 2026.
+I've run three whole shows through TIDAL. It found 12 of 15 pieces from Drivetime Classics on December 29, 2026, 54 of 57 from Simply Folk on December 27, and 34 of 40 from Evening Jazz on December 26.
 
 ### What if the Add buttons don't show?
 

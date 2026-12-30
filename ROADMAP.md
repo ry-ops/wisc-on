@@ -11,15 +11,10 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
    - Add `https://ry-ops.github.io/wisc-on/` as a site in Search Console and choose the "HTML tag" way to verify it.
    - Put that tag on the site, then submit the sitemap.
    - Do the same in Bing Webmaster Tools.
-3. **Make jazz matching stricter.** Evening Jazz from December 26, 2026 matched 38 of 40 pieces on TIDAL, but at least two are the wrong recording.
-   - One shared artist is enough for a song to match today. "So In Love" by Chick Corea's Akoustic Band trio matched a solo piano version, and Oscar Peterson's 1990 "Sweet Georgia Brown" matched one with a different drummer.
-   - "Canadian Sunset", "Peter Gunn" and "Blues Everywhere" came from other albums than WPR named, and may be other recordings too.
-   - Search for the other artists in a row, not only the first. "The Look of Love" by Rene Marie and the H2 Big Band was left out, though TIDAL has it under the band's name.
-   - Name the artist, not the composer, when a song is left out.
-4. **Submit version 0.1.1.** It carries the title fix and a troubleshooting section in Settings, which 0.1.0 doesn't have. The stricter jazz matching should go in it too.
+3. **Submit version 0.1.1.** It carries the title fix, stricter jazz matching and a troubleshooting section in Settings, which 0.1.0 doesn't have.
    - Raise the version in `package.json`, then run `npm run pack`.
    - Upload the new zip in the store dashboard, and set the listing's homepage to the website.
-5. **Help people find it.**
+4. **Help people find it.**
    - Upload a social preview picture in the GitHub repository's settings.
    - Link to Wisc On from Rawk On's README and from my main site.
 
@@ -27,7 +22,7 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 
 - **Test Spotify for real.** So far it has only run against a stand-in.
 - **Have someone else log in to TIDAL.** Only my account has used it.
-- **Run more shows.** Evening Jazz again after the matching fix, then The River Flows, which mixes songs and classical pieces.
+- **Run The River Flows.** It mixes songs and classical pieces, so it's the one most unlike what I've tried.
 - **Check the website in Safari and Firefox.** I've only looked at it in Chrome.
 
 ## Maybe later
@@ -38,5 +33,5 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 
 ## Done
 
-- **December 30, 2026:** website, animated README, list of shows, Simply Folk run through TIDAL (52 of 57 pieces, then 54 with the title fix), guide pages for TIDAL, Spotify and shows.
+- **December 30, 2026:** website, animated README, list of shows, Simply Folk run through TIDAL (52 of 57 pieces, then 54 with the title fix), guide pages for TIDAL, Spotify and shows, stricter jazz matching, Evening Jazz run through TIDAL (34 of 40 pieces).
 - **December 29, 2026:** version 0.1.0 submitted to the store, first whole show run through TIDAL (Drivetime Classics, 12 of 15 pieces).
