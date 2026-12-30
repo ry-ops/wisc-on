@@ -43,6 +43,8 @@ export async function findPiece(p: AiredPiece, catalog: Catalog): Promise<Match>
   // Rows with both a composer and an artist can be either, so try the other
   // reading before giving up. Both are equally strict about who is playing.
   const second = classical ? await findSong(p, catalog) : await findWork(p, catalog)
+  // Read as a work, a song still has to pass the test for songs.
+  if (second.ok && !classical && !songEvidence(p, second.tracks[0]).ok) return first
   return second.ok ? second : first
 }
 
@@ -93,31 +95,86 @@ export function sameAlbum(want: string | undefined, have: string | undefined): b
   if (!want || !have) return false
   const w = songWords(want)
   const h = songWords(have)
-  return w.length > 0 && h.length > 0 && coverage(w, h) >= 0.8 && coverage(h, w) >= 0.6
+  if (!w.length || !h.length) return false
+  // One title cut short: "It Could Happen" is "It Could Happen to You".
+  const [short, long] = w.length <= h.length ? [w, h] : [h, w]
+  if (short.length >= 3 && short.every((x, i) => sameWord(x, long[i]))) return true
+  return coverage(w, h) >= 0.8 && coverage(h, w) >= 0.6
+}
+
+const PLACEHOLDER = /^(?:various(?: artists)?|(?:studio )?(?:orchestra|ensemble|band|chorus|choir)|[js]r\.?)$/i
+
+/** Everyone the ARTIST field names, without fillers like "Studio Orchestra". */
+export const listedArtists = (p: AiredPiece): string[] => splitCredits(p.artist).filter((a) => !PLACEHOLDER.test(a))
+
+/** The album WPR names, allowing for how differently jazz albums get filed:
+ *  with or without the players' names, or with the concert in the track title. */
+function fromAlbum(p: AiredPiece, artists: string[], t: Track): boolean {
+  if (sameAlbum(p.album, t.album)) return true
+  if (!p.album) return false
+  const names = new Set([...artists.flatMap(words), 'the', 'trio', 'quartet', 'quintet'])
+  const bare = (s: string): string[] => words(s).filter((w) => !names.has(w))
+  const want = bare(p.album)
+  if (want.length < 3) return false
+  const inAlbum = bare((t.album ?? '').replace(/\([^)]*\)/g, ' '))
+  const inTitle = bare((t.title.match(/\(([^)]*)\)/g) ?? []).join(' '))
+  // WPR's page cuts long titles off: "Live at the Blue Not".
+  const holds = (have: string[]): boolean =>
+    want.filter((w, i) => have.some((h) => sameWord(w, h) || (i === want.length - 1 && w.length >= 3 && h.startsWith(w)))).length / want.length >= 0.8
+  return (holds(inAlbum) && coverage(inAlbum, want) >= 0.6) || holds(inTitle)
+}
+
+/** Is this the recording the row means, or the same tune on another day?
+ *
+ *  Jazz players record the same tunes again and again with other people, so a
+ *  shared name isn't enough. It takes the album, or a line-up that agrees. */
+export function songEvidence(p: AiredPiece, t: Track): { ok: boolean; by: string[]; album: boolean } {
+  const artists = listedArtists(p)
+  // Services credit composers too. That says nothing about who is playing.
+  const composers = splitCredits(p.composer).filter((c) => !artists.some((a) => sameArtist(a, c)))
+  const credited = splitArtists(t.artists).filter((c) => !composers.some((x) => sameArtist(x, c)))
+  const by = artists.filter((a) => credited.some((c) => sameArtist(a, c)))
+  const album = fromAlbum(p, artists, t)
+  if (!by.length) return { ok: album && !artists.length, by, album }
+  if (album) return { ok: true, by, album }
+  // Everyone WPR lists is on it.
+  if (artists.length > 1 && by.length === artists.length) return { ok: true, by, album }
+  // One name on the row, and it's their track, whoever the guests are. Further
+  // down the credits they may only be a player on someone else's.
+  if (artists.length === 1 && credited[0] && sameArtist(artists[0], credited[0])) return { ok: true, by, album }
+  // Services often credit only some of a band. Fine while nobody else is
+  // named, but the leader alone could be any of their bands.
+  const strangers = credited.some((c) => !artists.some((a) => sameArtist(a, c)))
+  return { ok: !strangers && by.length >= Math.min(2, artists.length), by, album }
 }
 
 export async function findSong(p: AiredPiece, catalog: Catalog): Promise<Match> {
-  const artists = splitCredits(p.artist).filter((a) => !/^various( artists)?$/i.test(a))
+  const artists = listedArtists(p)
   const wanted = songTitle(p.title, artists)
-  const queries = [`${artists[0] ?? ''} ${wanted}`, p.album ? `${wanted} ${p.album}` : '']
+  const queries = [
+    `${artists[0] ?? ''} ${wanted}`,
+    p.album ? `${wanted} ${p.album}` : '',
+    // A singer with a band is often filed under the band.
+    ...artists.slice(1, 3).map((a) => `${a} ${wanted}`),
+  ]
   let sawTitle = false
+  let best: { track: Track; score: number; by: string[]; album: boolean } | undefined
 
-  for (const query of queries.map((q) => q.replace(/\s+/g, ' ').trim()).filter(Boolean)) {
-    let best: { track: Track; score: number; by: string[] } | undefined
+  for (const [i, query] of queries.map((q) => q.replace(/\s+/g, ' ').trim()).entries()) {
+    // The album WPR names settles it. Without it, look by album before
+    // settling for the line-up, and try other names only if nothing fits.
+    if (!query || best?.album || (best && i > 1)) continue
     for (const [rank, t] of (await catalog.search(query)).entries()) {
       const title = songTitleScore(wanted, t.title)
       if (!title) continue
       sawTitle = true
-      const credited = splitArtists(t.artists)
-      const by = artists.filter((a) => credited.some((c) => sameArtist(a, c)))
-      const album = sameAlbum(p.album, t.album)
-      // Standards have hundreds of recordings: the title alone is never enough.
-      if (!by.length && !(album && !artists.length)) continue
-      const score = title * 10 + Math.min(by.length, 3) * 3 + (album ? 5 : 0) - rank * 0.01
-      if (!best || score > best.score) best = { track: t, score, by }
+      const { ok, by, album } = songEvidence(p, t)
+      if (!ok) continue
+      const score = title * 10 + Math.min(by.length, 3) * 3 + (album ? 20 : 0) - rank * 0.01
+      if (!best || score > best.score) best = { track: t, score, by, album }
     }
-    if (best) return { ok: true, tracks: [best.track], album: best.track.album, performers: best.by }
   }
+  if (best) return { ok: true, tracks: [best.track], album: best.track.album, performers: best.by }
   return miss(sawTitle ? 'other-recording' : 'not-found')
 }
 

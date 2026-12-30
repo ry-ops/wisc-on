@@ -27,6 +27,15 @@ A row with no composer is a song. A row with a composer is a work when it also h
 - All movements must be there, in order, with none skipped, unless the album is the one WPR names.
 - A match much longer than the piece had on air is refused. That keeps a whole opera from standing in for a suite.
 
+### A song means that recording, not that artist
+
+Added December 30, 2026, after Evening Jazz matched a trio's tune to its pianist playing alone. Jazz players record the same tunes many times with different people, so one shared name isn't enough. A song needs one of these:
+
+- the album WPR names
+- everyone WPR lists
+- at least two of the people WPR lists, and nobody it doesn't
+- when WPR lists one artist, that artist credited first
+
 ### When it isn't clear, add nothing and say why
 
 A wrong recording in a playlist is worse than a missing one, because nobody notices it. Each miss carries a reason, and adding a show lists every piece it left out.
