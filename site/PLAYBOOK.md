@@ -241,6 +241,8 @@ Each new site meets every line, or says in its pull request why a line doesn't a
   and never calls it open source.
 
 **Added by Wisc On**
+- [ ] **A page for each thing people search for.** The landing page can't rank for every question. Each guide answers one, opens with the answer, carries its own title, breadcrumb and HowTo, and says something the landing page doesn't.
+- [ ] **Questions live in the README.** The site builds its FAQ from the README's Questions section, so GitHub, the site, llms.txt and the structured data give one answer.
 - [ ] **The page goes somewhere.** Six stops across Wisconsin, each a real place with its own sky and ground colour, and a dot on the state outline that drives between them. Each section's ground continues its picture.
 - [ ] **The demo is the product's code, not a copy of it.** Bundle the real module. A second implementation in the page needs a test to keep it honest; the same file doesn't.
 - [ ] **Show a real refusal.** The demo includes a piece the matcher turns down, and lets the reader take the right answer away to see it refuse the wrong one.
@@ -253,6 +255,7 @@ Each new site meets every line, or says in its pull request why a line doesn't a
 - **Node, not Python.** The other sites use only the Python standard library. This one runs the extension's TypeScript matcher at build time and in the page, so it uses the project's own tools: Node, esbuild and vitest.
 - **CSS animation, not SMIL.** One clock per picture still holds.
 - **One drawing per scene.** The tutorials are drawn for a phone's width, so there is no second layout. The landscapes crop to their centre.
+- **Pictures repeat.** Ryan asked for it. A tutorial starts over a few seconds after it ends, and a landscape keeps moving. Both wait off screen, and Pause motion, reduced motion or clicking a step stops them.
 - **Place names, not numbered runs.** The stops give the page its order.
 - **No changelog page or feed.** There is one version and no changelog yet.
 - **No licence stated,** because the repository has none.
