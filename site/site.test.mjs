@@ -150,6 +150,19 @@ describe('the hero', () => {
   })
 })
 
+describe('the lighthouse', () => {
+  it('shines at night only', () => {
+    expect(css).toMatch(/\.beam path\{fill:light-dark\(#0000,#\w{6}\)/)
+    expect(css).toMatch(/\.lamp\{fill:light-dark\(#8fb0ba,#ffd768\)\}/)
+  })
+  it('sends its beam past the edge of the picture at every angle', () => {
+    const [x, y, end] = doc.querySelector('.door .beam path').getAttribute('d').match(/^M(\d+) (\d+)L(\d+) /).slice(1).map(Number)
+    const [, , w, h] = doc.querySelector('.door').getAttribute('viewBox').split(' ').map(Number)
+    expect(css).toContain('.a.sweep{transform-origin:' + x + 'px ' + y + 'px}')
+    expect(end - x).toBeGreaterThan(Math.hypot(w - x, h - y))
+  })
+})
+
 describe('colour', () => {
   const lum = (hex) => { const h = hex.length === 4 ? hex.replace(/[^#]/g, '$&$&') : hex; const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }

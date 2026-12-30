@@ -159,10 +159,12 @@ export function door() {
   for (let i = 0; i < 7; i++) strata += '<path d="M0 ' + (274 + i * 30) + 'C120 ' + (266 + i * 31) + ' 240 ' + (282 + i * 29) + ' ' + (300 + i * 34) + ' ' + (282 + i * 26) + '"/>'
   let rocks = ''
   for (let i = 0; i < 26; i++) { const x = 560 + r() * 420, w = 14 + r() * 40; rocks += '<ellipse cx="' + f(x) + '" cy="' + f(436 + r() * 26) + '" rx="' + f(w / 2) + '" ry="' + f(w / 4.5) + '"/>' }
+  // The beam is longer than the way from the lamp to the farthest corner, so it
+  // leaves the picture at every angle of its sweep.
   const T = 'translate(760 430)'
   return land('door', h, 'A lighthouse in Door County', 'A white lighthouse and its keeper’s house on a rocky point, limestone bluffs with cedars behind, and Lake Michigan.',
     stars(9, 70, 300) + orb(1060, 300, 46) + '<rect class="water" y="350" width="' + W + '" height="170"/><path class="far" d="M900 352C1000 334 1090 338 1180 342S1360 334 1440 338V354H900z"/>' + glints(12, 362, 120, 34) +
-    '<g class="beam"><path d="M760 176L1440 96V250z" ' + a('sweep', 0.8, 3.4) + '/></g>' +
+    '<g class="beam"><path d="M760 176L1660 70V274z" ' + a('sweep', 0.8, 3.4) + '/></g>' +
     '<path class="rock1" d="' + bluff + '"/><g class="strata">' + strata + '</g><path class="near" d="' + pines(41, (x) => (x < 270 ? 240 : 240 + (x - 270) * 1.02), { from: -6, to: 372, gap: 22, h: 88 }) + '"/>' +
     '<path class="ground2" d="M470 470C540 430 620 424 700 424S900 426 990 452S1100 480 1160 520H440z"/><g class="rocks">' + rocks + '</g>' +
     '<g transform="' + T + '"><path class="wall" d="M-19 0L-13 -226H13L19 0z"/><path class="wallsh" d="M4 0L3 -226H13L19 0z"/><path class="ironw" d="M-21 -226H21V-234H-21zM-16 -262H16V-234H-16zM-19 -262L0 -284L19 -262zM-2 -296H2V-282H-2z"/><rect class="lamp" x="-10" y="-257" width="20" height="21"/><path class="ironl" d="M-21 -240H21M-21 -240V-228M21 -240V-228M-10 -240V-228M10 -240V-228"/><rect class="win" x="-4" y="-170" width="8" height="14"/><rect class="win" x="-4" y="-96" width="8" height="14"/>' +
