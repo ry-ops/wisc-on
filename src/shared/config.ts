@@ -4,9 +4,9 @@
 // client secret: login is Authorization Code + PKCE, the public-client flow.
 
 export const TIDAL = {
-  // The same developer app as Rawk On. Its redirect list needs this
-  // extension's address added once (docs/setup-tidal.md).
-  clientId: '0xURt22Z3puWuGDZ',
+  // Wisc On's own developer app. Its redirect list holds this extension's
+  // login address, so listeners can log in without making an app.
+  clientId: 'F5cpT9cnofITVFJL',
   authorizeUrl: 'https://login.tidal.com/authorize',
   tokenUrl: 'https://auth.tidal.com/v1/oauth2/token',
   apiBase: 'https://openapi.tidal.com/v2',

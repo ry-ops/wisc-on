@@ -4,7 +4,7 @@ You need a Spotify developer app of your own. The account that owns it needs Pre
 
 ## If you already have a Rawk On app
 
-The same app works for both extensions. Each has its own login address, so add this one next to the one already there:
+The same app works for both extensions. Each has its own login address, so add this one next to the one already there (if you installed from the Chrome Web Store, copy the one shown in Settings instead):
 
 ```
 https://jbkedgoaekegoombclnmjadflmnhbfdl.chromiumapp.org/

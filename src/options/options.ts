@@ -1,4 +1,5 @@
 import { BRAND } from '../shared/brand.ts'
+import { TIDAL } from '../shared/config.ts'
 import { getSettings, setSettings } from '../shared/settings.ts'
 import type { AuthResult, Message, ProviderId } from '../shared/types.ts'
 
@@ -14,7 +15,7 @@ const META: Record<ProviderId, { label: string; portal: string; host: string; no
     label: 'TIDAL',
     portal: 'https://developer.tidal.com/dashboard',
     host: 'developer.tidal.com',
-    note: "Filled in with the app Rawk On uses. Only that app's owner can add the login address, so use your own app if that isn't you.",
+    note: "Filled in with Wisc On's own app, so you can go straight to Log in. Change it only to use an app of your own.",
     guide: `${BRAND.repo}/blob/main/docs/setup-tidal.md`,
   },
   spotify: {
@@ -35,6 +36,12 @@ document.title = `${BRAND.name} settings`
 $('brand').textContent = BRAND.name
 
 const saveClientId = (): Promise<unknown> => setSettings(active === 'tidal' ? { tidalClientId: clientId.value } : { spotifyClientId: clientId.value })
+
+/** The login address only matters to someone using their own developer app. */
+function showAddress(): void {
+  $('addressSection').hidden = active === 'tidal' && ['', TIDAL.clientId].includes(clientId.value.trim())
+}
+clientId.addEventListener('input', showAddress)
 
 /** Say it on the button for a moment, then put the label back. */
 function flash(btn: HTMLElement, text: string, label: string): void {
@@ -58,6 +65,7 @@ async function show(): Promise<void> {
   guide.textContent = 'Setup steps'
   $('credNote').replaceChildren(`${meta.note} `, guide)
   clientId.value = active === 'tidal' ? s.tidalClientId : s.spotifyClientId
+  showAddress()
   loginBtn.textContent = `Log in to ${meta.label}`
   authError.textContent = ''
   disarm()

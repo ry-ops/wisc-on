@@ -6,7 +6,7 @@
 
 A Chrome extension that puts buttons on the [WPR Music playlist](https://www.wpr.org/music/wpr-music-network-playlists). It's the public-radio sibling of [Rawk On](https://github.com/ry-ops/rawk-on), built for a page where the next piece might be a wind quintet, a Coltrane side or a folk song.
 
-> Version 0.1.0. The tests cover matching, saving and the buttons, using rows captured from the page and stand-ins for TIDAL and Spotify. It hasn't run against either live service yet.
+> Version 0.1.0. The buttons and page reader work on the live WPR page. Matching and saving are tested with stand-ins for TIDAL and Spotify, not yet against either live service.
 
 ## What it does
 
@@ -35,13 +35,13 @@ npm run build
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and choose the `dist` folder.
-3. Connect a service: [TIDAL](docs/setup-tidal.md) or [Spotify](docs/setup-spotify.md). Both need a login address added to your developer app once.
+3. Connect a service: [TIDAL](docs/setup-tidal.md) or [Spotify](docs/setup-spotify.md). TIDAL needs only a login. Spotify needs a developer app of your own.
 
 It has its own extension ID, so it runs next to Rawk On.
 
 ## Privacy
 
-Logins and the record of your playlists stay in Chrome's local storage. The extension talks to TIDAL or Spotify and to nobody else, and it only runs in the playlist frame. There are no analytics.
+Logins and the record of your playlists stay in Chrome's local storage. The extension talks to TIDAL or Spotify and to nobody else, and it only runs in the playlist frame. There are no analytics. See the [privacy policy](PRIVACY.md).
 
 ## Development
 
