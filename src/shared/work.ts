@@ -71,6 +71,10 @@ const TITLE_ALIASES: Array<[string, string]> = [
   ['elixir of love', 'elisir amore'],
   ['flying dutchman', 'fliegende hollander'],
   ['carnival of the animals', 'carnaval animaux'],
+  ['emperor waltz', 'kaiser walzer'],
+  ['emperor waltz', 'kaiserwalzer'],
+  ['blue danube', 'schonen blauen donau'],
+  ['tales from the vienna woods', 'geschichten wienerwald'],
 ]
 
 const ROMAN: Record<string, number> = { I: 1, V: 5, X: 10 }
@@ -87,7 +91,7 @@ const numeral = (s: string): number => (/^\d+$/.test(s) ? Number(s) : roman(s))
 const CATALOGUE =
   /\b(BWV|BuxWV|HWV|TWV|RV|KV|K|WoO|Hob|FWV|Wq|Sz|JB|D|S|L|H|B|P|M|R|G|Z)(?:\.\s*|\s+(?=\d)|(?=\d))([IVX]+[a-z]?:\s*)?(\d+(?:[:/][A-Za-z]*\d+)?[a-z]?)\b/g
 const OPUS = /\bOp(?:us)?\.?\s*(?:posth?\.?\s*)?(\d+)\s*(?:bis|ter|[a-z])?\b(?:\s*[,:/]?\s*No\.?\s*(\d+))?/i
-const KEY = /\bin\s+([A-G]|[a-g](?=[\s-]+(?:flat|sharp|major|minor)\b))(?:\s*[-\s]\s*(flat|sharp)|(♭|♯|#|b))?(?:[\s-]*(major|minor|maj|min|dur|moll))?(?![A-Za-z])/
+const KEY = /\bin\s+([A-G]|[a-g](?=[\s-]+(?:[Ff]lat|[Ss]harp|[Mm]ajor|[Mm]inor)\b))(?:\s*[-\s]\s*([Ff]lat|[Ss]harp)|(♭|♯|#|b))?(?:[\s-]*([Mm]ajor|[Mm]inor|[Mm]aj|[Mm]in|[Dd]ur|[Mm]oll))?(?![A-Za-z])/
 
 export function parseWork(title: string): WorkId {
   // Nicknames come and go between listings: "Resurrection", "(Ellens Gesang III)".
@@ -130,7 +134,7 @@ function dropComposerPrefix(title: string, composer: string | undefined): string
   if (!m || !composer) return title
   const head = words(m[1])
   const last = surname(composer)
-  return head.length <= 4 && head.length > 0 && sameWord(head[head.length - 1], last) ? m[2] : title
+  return head.length <= 4 && head.length > 0 && sameWord(surname(m[1]), last) ? m[2] : title
 }
 
 const MOVEMENT_LIST = /^((?:[IVX]+|\d{1,2})(?:\s*(?:,|&|and|-|–|to)\s*(?:[IVX]+|\d{1,2}))*)(?:\.\s*(.*))?$/
@@ -147,6 +151,9 @@ function movementNumbers(list: string): number[] {
 /** Take a WPR title apart. */
 export function parseAired(title: string, composer?: string): AiredWork {
   const t = dropComposerPrefix(title.trim(), composer)
+  // "Dolly, Op. 56 (excerpts)" as well as "Dolly, Op. 56: Excerpts".
+  const some = t.match(/^(.+?)[\s,]*\((?:excerpts?|selections?|highlights?)\)$/i)
+  if (some) return { work: parseWork(some[1]), excerpts: true, workTitle: some[1] }
   const cut = t.lastIndexOf(': ')
   if (cut < 0) return { work: parseWork(t), excerpts: false, workTitle: t }
 
@@ -223,8 +230,19 @@ const distinctive = (tokens: string[]): string[] => tokens.filter((t) => !GENRE.
 /** The aired words, or the same title in its original language. */
 function withAlias(workTitle: string, tokens: string[]): string[][] {
   const f = fold(workTitle)
-  const alias = TITLE_ALIASES.find(([en]) => f.includes(en))
-  return alias ? [tokens, alias[1].split(' ')] : [tokens]
+  return [tokens, ...TITLE_ALIASES.filter(([en]) => f.includes(en)).map(([, alias]) => alias.split(' '))]
+}
+
+/** What to search for: the name, without the key and opus that services write
+ *  in too many ways to help. */
+export function plainTitle(workTitle: string): string {
+  return workTitle.replace(/["“”]/g, '').replace(OPUS, ' ').replace(KEY, ' ').replace(/\s+,|,\s*$/g, ' ').replace(/[\s,]+$/, '').replace(/\s+/g, ' ').trim()
+}
+
+/** The original-language title, when it's one of the few that differ. */
+export function originalTitle(workTitle: string): string | undefined {
+  const f = fold(workTitle)
+  return TITLE_ALIASES.find(([en]) => f.includes(en))?.[1]
 }
 
 /** Whether "No. 2" inside a track title is a movement of what aired. It isn't
@@ -249,7 +267,7 @@ export function fitsWork(aired: AiredWork, trackHead: string): Fit {
   if (sharesCatalogue(aired.work, have)) {
     // The number is the identity; some of the words must still agree, since
     // several composers have an Op. 26.
-    return !want.length || coverage(want, have.tokens) >= 0.5 ? 'sure' : 'no'
+    return !want.length || withAlias(aired.workTitle, want).some((w) => coverage(w, have.tokens) >= 0.5) ? 'sure' : 'no'
   }
 
   const best = Math.max(...withAlias(aired.workTitle, want).map((w) => Math.min(coverage(w, have.tokens), 1)))

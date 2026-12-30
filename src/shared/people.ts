@@ -23,6 +23,9 @@ const ENSEMBLE_ALIASES: Array<[RegExp, string]> = [
   [/\bmusica antiqua (koln|cologne)\b/, 'musica antiqua koln'],
   [/\bgewandhausorchester( leipzig)?\b/, 'leipzig gewandhaus'],
   [/\bgewandhaus orchestra leipzig\b/, 'leipzig gewandhaus'],
+  [/\bfreiburger barockorchester\b/, 'freiburg baroque'],
+  [/\bturun filharmoninen orkesteri\b/, 'turku philharmonic'],
+  [/\b(symphonieorchester des bayerischen rundfunks|bayerisches rundfunk symphonieorchester)\b/, 'bavarian radio symphony'],
   [/\bsaint\b/, 'st'],
 ]
 
@@ -61,17 +64,24 @@ export function samePerson(a: string, b: string): boolean {
   return short.every((w) => long.some((x) => sameWord(w, x)))
 }
 
+/** Name words without "II" or "Jr.", so Johann Strauss II is a Strauss. */
+function nameWords(name: string): string[] {
+  const w = words(name)
+  while (w.length > 1 && /^(i{1,3}|jr|sr)$/.test(w[w.length - 1])) w.pop()
+  return w
+}
+
 /** The composer, allowing a bare surname on either side ("Mozart"). */
 export function sameComposer(a: string, b: string): boolean {
-  if (samePerson(a, b)) return true
-  const wa = words(a)
-  const wb = words(b)
+  const wa = nameWords(a)
+  const wb = nameWords(b)
+  if (samePerson(wa.join(' '), wb.join(' '))) return true
   const [short, long] = wa.length <= wb.length ? [wa, wb] : [wb, wa]
   return short.length > 0 && long.slice(-short.length).every((w, i) => sameWord(w, short[i]))
 }
 
 export function surname(name: string): string {
-  const w = words(name)
+  const w = nameWords(name)
   return w[w.length - 1] ?? ''
 }
 

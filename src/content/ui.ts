@@ -80,18 +80,19 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text 
   return node
 }
 
-/** The mark: a fermata, the sign for "hold this note". */
-function fermata(): SVGSVGElement {
+/** The mark: the outline of Wisconsin, as in scripts/icon-small.svg. */
+function outline(): SVGSVGElement {
   const ns = 'http://www.w3.org/2000/svg'
   const svg = document.createElementNS(ns, 'svg')
   svg.setAttribute('viewBox', '0 0 32 32')
   svg.setAttribute('aria-hidden', 'true')
-  const arc = document.createElementNS(ns, 'path')
-  arc.setAttribute('d', 'M3 23a13 13 0 0 1 26 0h-2.2a10.8 9.2 0 0 0-21.6 0z')
-  arc.setAttribute('fill', 'currentColor')
-  const dot = document.createElementNS(ns, 'circle')
-  for (const [k, v] of Object.entries({ cx: '16', cy: '21.5', r: '3', fill: 'currentColor' })) dot.setAttribute(k, v)
-  svg.append(arc, dot)
+  const path = document.createElementNS(ns, 'path')
+  path.setAttribute('d', 'M7.2 4.0L12.3 2.5L12.6 2.9L11.8 4.7L12.7 4.1L14.9 5.2L15.3 6.3L24.0 8.8L23.9 9.4L25.4 10.3L25.0 12.0L25.9 12.1L25.5 13.1L26.2 13.8L24.3 17.0L27.1 15.2L28.5 12.6L28.5 13.8L27.4 15.6L24.8 25.0L25.3 29.5L13.1 29.4L10.9 27.0L11.3 24.9L9.9 20.7L3.8 15.7L4.5 11.7L3.5 10.8L3.6 10.0L6.0 7.8L6.0 4.3z')
+  path.setAttribute('fill', 'none')
+  path.setAttribute('stroke', 'currentColor')
+  path.setAttribute('stroke-width', '3')
+  path.setAttribute('stroke-linejoin', 'round')
+  svg.append(path)
   return svg
 }
 
@@ -111,7 +112,7 @@ export function renderBar(row: HTMLElement, key: string, title: string, state: B
       const btn = el('button', action === 'piece' ? 'wiscon-btn' : 'wiscon-btn wiscon-more')
       btn.type = 'button'
       btn.dataset.action = action
-      if (action === 'piece') btn.append(fermata())
+      if (action === 'piece') btn.append(outline())
       btn.append(el('span', '', label))
       bar.append(btn)
     }

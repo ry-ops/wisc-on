@@ -6,7 +6,7 @@
 
 A Chrome extension that puts buttons on the [WPR Music playlist](https://www.wpr.org/music/wpr-music-network-playlists). It's the public-radio sibling of [Rawk On](https://github.com/ry-ops/rawk-on), built for a page where the next piece might be a wind quintet, a Coltrane side or a folk song.
 
-> Version 0.1.0. The buttons and page reader work on the live WPR page. Matching and saving are tested with stand-ins for TIDAL and Spotify, not yet against either live service.
+> Version 0.1.0. It works on the live WPR page with TIDAL. Spotify is only tested with a stand-in so far.
 
 ## What it does
 

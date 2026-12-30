@@ -6,7 +6,7 @@
 import type { AiredPiece, Album, Match, MissReason, Track } from './types.ts'
 import { coverage, fold, sameWord, words } from './text.ts'
 import { airedPerformers, checkPerformers, sameComposer, splitArtists, splitCredits, surname, type Performers } from './people.ts'
-import { asksForSet, fitsPart, fitsWork, parseAired, parseTrackTitle, type AiredWork, type Fit, type TrackTitle } from './work.ts'
+import { asksForSet, fitsPart, fitsWork, originalTitle, parseAired, parseTrackTitle, plainTitle, type AiredWork, type Fit, type TrackTitle } from './work.ts'
 
 export interface Catalog {
   search(query: string): Promise<Track[]>
@@ -119,12 +119,17 @@ function workQueries(p: AiredPiece, aired: AiredWork, who: Performers): string[]
   const lead = who.people[0] ?? who.ensembles[0] ?? ''
   const part = aired.part?.name ?? ''
   const work = spokenTitle(aired.workTitle)
+  const original = originalTitle(aired.workTitle)
   const queries = [
+    // A concerto: soloist and conductor together pin the recording down, where
+    // the conductor alone brings up everybody else's.
+    who.people.length > 1 ? `${composer} ${plainTitle(aired.workTitle)} ${part} ${who.people[1]} ${surname(who.people[0])}` : '',
+    original ? `${original} ${lead}` : '',
     `${composer} ${work} ${part} ${lead}`,
     `${work} ${part} ${who.ensembles[0] ?? who.people[1] ?? ''}`,
     p.album ? `${part || work} ${p.album}` : `${composer} ${work}`,
   ]
-  return [...new Set(queries.map((q) => q.replace(/\s+/g, ' ').trim()))]
+  return [...new Set(queries.map((q) => q.replace(/\s+/g, ' ').trim()).filter(Boolean))]
 }
 
 const minutes = (tracks: Track[]): number => tracks.reduce((n, t) => n + (t.durationMs ?? 0), 0) / 60_000
