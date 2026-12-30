@@ -55,6 +55,19 @@ function songWords(s: string): string[] {
   return bare.length ? bare : words(s)
 }
 
+const BONUS_TAG = /\s*(?:\(bonus(?: track)?\)|\[bonus(?: track)?\]|\s[-–]\s+bonus track)\s*$/i
+const GUEST = /^(.+?)\s+[([]?(?:w\.|w\/|feat\.?|ft\.?|featuring)\s*([^()[\]]+)[)\]]?$/i
+
+/** The title without what WPR sometimes adds to it: "(Bonus Track)", or a
+ *  guest the ARTIST field already names ("Peggy Gordon W. The Secret Sisters").
+ *  Services file those elsewhere, and searching for them brings up other songs. */
+export function songTitle(title: string, artists: string[]): string {
+  const bare = title.replace(BONUS_TAG, '').trim() || title
+  const guest = bare.match(GUEST)
+  // Only a second artist can be a guest, and only one the row lists itself.
+  return guest && artists.slice(1).some((a) => sameArtist(a, guest[2])) ? guest[1] : bare
+}
+
 /** 3 same title, 2 one inside the other and close in length, 0 otherwise. */
 export function songTitleScore(want: string, have: string): number {
   const w = songWords(want)
@@ -85,13 +98,14 @@ export function sameAlbum(want: string | undefined, have: string | undefined): b
 
 export async function findSong(p: AiredPiece, catalog: Catalog): Promise<Match> {
   const artists = splitCredits(p.artist).filter((a) => !/^various( artists)?$/i.test(a))
-  const queries = [`${artists[0] ?? ''} ${p.title}`, p.album ? `${p.title} ${p.album}` : '']
+  const wanted = songTitle(p.title, artists)
+  const queries = [`${artists[0] ?? ''} ${wanted}`, p.album ? `${wanted} ${p.album}` : '']
   let sawTitle = false
 
   for (const query of queries.map((q) => q.replace(/\s+/g, ' ').trim()).filter(Boolean)) {
     let best: { track: Track; score: number; by: string[] } | undefined
     for (const [rank, t] of (await catalog.search(query)).entries()) {
-      const title = songTitleScore(p.title, t.title)
+      const title = songTitleScore(wanted, t.title)
       if (!title) continue
       sawTitle = true
       const credited = splitArtists(t.artists)
