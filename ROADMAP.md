@@ -10,7 +10,7 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
    - Put that tag on the site, then submit the sitemap.
    - Do the same in Bing Webmaster Tools.
 3. **Submit version 0.1.1.** It carries the title fix, stricter jazz matching and a troubleshooting section in Settings, which 0.1.0 doesn't have.
-   - Raise the version in `package.json`, then run `npm run pack`.
+   - The version is raised in `package.json`. Run `npm run pack`.
    - Upload the new zip in the store dashboard, and set the listing's homepage to the website.
    - Once it's live, take "Coming in 0.1.1" and the two other mentions of 0.1.1 out of the README, and change its "The store has version" line. The website follows.
 4. **Help people find it.**
