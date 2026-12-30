@@ -394,7 +394,7 @@ export function addPiece() {
   const swap = (d, t, label, cls) => '<g ' + a(t ? 'win' : 'fade', d, t || 0.3) + '>' + pill(250, 34, 84, label, cls) + '</g>'
   return scene('s-add', 470, D, [
     [0, 'Point at a piece. Three buttons appear on it.'],
-    [2, 'Click Add. Play On, Wisconsin searches your music service for that recording.'],
+    [2, 'Click Add. The extension searches your music service for that recording.'],
     [4.4, 'The button turns green, and a note says which recording it added.'],
     [6.2, 'The track is in the playlist for that show and that day.'],
   ], 'Adding one piece', 'The pointer moves to the Emperor Waltz on the WPR Music playlist and clicks Add. The button says Added, and the track arrives in the show’s playlist.',
