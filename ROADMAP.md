@@ -8,7 +8,7 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 2. **Get version 0.1.0 through Chrome Web Store review.** It was submitted on December 29, 2026. Once it's approved:
    - Install the store copy and log in to TIDAL with it. The store copy has a different extension ID, so this login hasn't been tested yet.
    - Put the store link in the README and on the website, in place of "in review" and the build steps.
-3. **Submit version 0.1.1.** It carries the title fix, which 0.1.0 doesn't have.
+3. **Submit version 0.1.1.** It carries the title fix and a troubleshooting section in Settings, which 0.1.0 doesn't have.
    - Raise the version in `package.json`, then run `npm run pack`.
    - Upload the new zip in the store dashboard, and set the listing's homepage to the website.
 4. **Help people find it.**

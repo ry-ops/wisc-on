@@ -82,6 +82,20 @@ npm run build
 
 It has its own extension ID, so it runs next to Rawk On.
 
+## If something goes wrong
+
+**The Add buttons don't show**
+
+1. Point at a piece on the WPR Music playlist. The buttons show only on that piece.
+2. Refresh the WPR page. If it was open when Wisc On was installed or updated, it needs this once.
+3. Still nothing? Open `chrome://extensions`, turn Wisc On off and on again, then refresh the WPR page.
+
+**It says "Already in", but the piece isn't in the playlist**
+
+Wisc On remembers what it added, even if you've removed it since. In Settings, click **Forget playlists** twice, then add the piece again. It goes into a new playlist, and the old one stays.
+
+**Login or developer app errors:** see the setup steps for [TIDAL](docs/setup-tidal.md#if-it-doesnt-work) or [Spotify](docs/setup-spotify.md#if-it-doesnt-work).
+
 ## Questions
 
 ### How do I save what WPR Music plays to TIDAL or Spotify?
@@ -99,6 +113,10 @@ Thirteen WPR Music shows list their recordings, including Simply Folk, Evening J
 ### How much of a show does it find?
 
 I've run two whole shows through TIDAL. It found 12 of 15 pieces from Drivetime Classics on December 29, 2026, and 52 of 57 from Simply Folk on December 27, 2026.
+
+### What if the Add buttons don't show?
+
+Point at a piece, since the buttons show only there. If they still don't appear, refresh the WPR page. A page that was open when Wisc On was installed or updated needs that once.
 
 ### Is it free?
 
