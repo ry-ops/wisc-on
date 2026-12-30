@@ -7,6 +7,7 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 1. **Get version 0.1.0 through Chrome Web Store review.** It was submitted on December 29, 2026. Once it's approved:
    - Install the store copy and log in to TIDAL with it. The store copy has a different extension ID, so this login hasn't been tested yet.
    - Put the store link in the README and on the website, in place of "in review" and the build steps.
+   - Finish the how-to video with the real store page, then post it. The rest of it is made.
 2. **Add the website to Google Search Console and Bing.** This can be done now, while the review is pending.
    - Add `https://ry-ops.github.io/wisc-on/` as a site in Search Console and choose the "HTML tag" way to verify it.
    - Put that tag on the site, then submit the sitemap.
