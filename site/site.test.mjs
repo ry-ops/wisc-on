@@ -47,6 +47,12 @@ describe('what the page says', () => {
     for (const q of faq) expect(shown).toContain(q.acceptedAnswer.text)
     for (const how of ld['@graph'].filter((n) => n['@type'] === 'HowTo')) for (const s of how.step) expect(doc.body.textContent).toContain(s.text)
   })
+  it('lists the shows it works with, and links the playlist the extension runs on', () => {
+    const shows = doc.querySelector('#shows')
+    expect(shows.querySelectorAll('tbody tr')).toHaveLength(18)
+    expect(shows.querySelector('.btn').href).toBe('https://www.wpr.org/music/wpr-music-network-playlists')
+    for (const a of shows.querySelectorAll('th a')) expect(a.href).toMatch(/^https:\/\/www\.wpr\.org\/shows\/[a-z-]+$/)
+  })
   it('says "I", claims no licence, and says whose project it is', () => {
     const clone = doc.body.cloneNode(true)
     // Music titles say what they like: "Let Us Garlands Bring" aired that day.

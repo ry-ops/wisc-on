@@ -144,7 +144,7 @@ export function madison() {
   for (let i = 0; i < 9; i++) { const y1 = 650 - i * 38, y2 = y1 - 38, w1 = 20 * (y1 - my) / 350, w2 = 20 * (y2 - my) / 350; mast += 'M' + f(mx - w1) + ' ' + y1 + 'L' + f(mx + w2) + ' ' + y2 + 'M' + f(mx + w1) + ' ' + y1 + 'L' + f(mx - w2) + ' ' + y2 }
   const rings = [44, 92, 150, 220, 302, 396, 502, 620].map((q, i) => '<circle cx="' + mx + '" cy="' + my + '" r="' + q + '" ' + a('ring', 0.7 + i * 0.28, 1.9, '--o:' + f((0.72 - i * 0.075) * 10) / 10) + '/>').join('')
   return land('madison', h, 'The Wisconsin State Capitol in Madison', 'The Capitol dome over the isthmus and its lake, with a radio mast on the hill sending rings across the sky.',
-    stars(3, 110, 520) + orb(850, 460, 80) + '<g class="rings">' + rings + '</g>' +
+    '<g transform="translate(0 -760)">' + stars(4, 130, 760) + '</g>' + stars(3, 110, 520) + orb(850, 460, 80) + '<g class="rings">' + rings + '</g>' +
     '<path class="far" d="' + hills.d + '"/><path class="mast" d="' + mast + '"/><circle class="beacon" cx="' + mx + '" cy="' + my + '" r="6"/>' +
     '<g class="town">' + town + '</g><g class="wins">' + wins + '</g><path class="mid" d="' + shore.d + '"/>' + capitol(850, 640, 1.35) +
     '<path class="near" d="' + pines(21, 662, { from: 0, to: 330, gap: 24, h: 74 }) + pines(22, 662, { from: 1240, to: 1440, gap: 24, h: 66 }) + '"/>' +
