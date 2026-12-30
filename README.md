@@ -4,13 +4,15 @@
 
 Wisc On is a free Chrome extension for people who listen to WPR Music, Wisconsin Public Radio's music network. It puts buttons on the [WPR Music playlist](https://www.wpr.org/music/wpr-music-network-playlists) page, and one click saves the recording that aired to a playlist on your own TIDAL or Spotify account.
 
+**[Add Wisc On to Chrome](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc)**, free from the Chrome Web Store. Then [log in to TIDAL](docs/setup-tidal.md) or [connect Spotify](docs/setup-spotify.md).
+
 It's the public-radio sibling of [Rawk On](https://github.com/ry-ops/rawk-on), built for a page where the next piece might be a wind quintet, a Coltrane side or a folk song.
 
 **[See it work](https://ry-ops.github.io/wisc-on/)**: step through each button, run the matcher in your browser, and play a whole day of WPR Music on one record.
 
 **Guides**: [save WPR Music to TIDAL](https://ry-ops.github.io/wisc-on/tidal/) · [save WPR Music to Spotify](https://ry-ops.github.io/wisc-on/spotify/) · [the shows it works with](https://ry-ops.github.io/wisc-on/shows/) · [what's next](ROADMAP.md)
 
-> Version 0.1.0. It works on the live WPR page with TIDAL. Spotify is only tested with a stand-in so far.
+> It works on the live WPR page with TIDAL. Spotify is only tested with a stand-in so far.
 
 ## What it does
 
@@ -46,6 +48,8 @@ Live concerts, Metropolitan Opera matinees and unspecified "excerpts" are always
 
 If WPR names the album, that counts too: it can settle who is playing, and it can stand in for a missing movement.
 
+The store's version 0.1.0 is less strict with jazz: it can pick another recording by the same bandleader. Version 0.1.1 [fixes that](#coming-in-011).
+
 ## Logging in
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/login-dark.svg"><img src="docs/readme/login-light.svg" width="100%" alt="Your browser makes a secret and sends only its fingerprint. You log in on TIDAL’s or Spotify’s own page. Your browser trades the code it gets back, plus the secret, for a login token."></picture>
@@ -69,18 +73,35 @@ You pick one in Settings. The reading and the matching are the same for both. Th
 
 ## Install
 
-You need Node 20 or later.
+1. Open [Wisc On in the Chrome Web Store](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc) and click **Add to Chrome**, then **Add extension**.
+2. Connect a service: [TIDAL](docs/setup-tidal.md) or [Spotify](docs/setup-spotify.md). TIDAL needs only a login. Spotify needs a developer app of your own.
+3. Open the [WPR Music playlist](https://www.wpr.org/music/wpr-music-network-playlists), point at a piece and click **Add**. If the page was already open, refresh it first.
+
+Chrome warns that Wisc On can "read your browsing history". That's how Chrome describes the permission it uses to notice when your TIDAL login is done. It keeps no history and sends none anywhere.
+
+It has its own extension ID, so it runs next to Rawk On.
+
+### Coming in 0.1.1
+
+The store has version 0.1.0. The code here is newer, and these changes reach the store with version 0.1.1:
+
+- **Stricter matching for jazz.** Version 0.1.0 can pick another recording by the same bandleader.
+- **Titles with extras.** Version 0.1.0 misses songs like "Peggy Gordon W. The Secret Sisters", which TIDAL calls "Peggy Gordon".
+- **Help in Settings.** What to do when the Add buttons don't show, or when a piece isn't in the playlist.
+
+### From the code
+
+For developers, or to try the newest changes early. You need Node 20 or later.
 
 ```sh
 npm install
 npm run build
 ```
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose the `dist` folder.
-3. Connect a service: [TIDAL](docs/setup-tidal.md) or [Spotify](docs/setup-spotify.md). TIDAL needs only a login. Spotify needs a developer app of your own.
-
-It has its own extension ID, so it runs next to Rawk On.
+1. If you have the store copy, turn it off in `chrome://extensions`, or you'll see two sets of buttons.
+2. On the same page, turn on **Developer mode**.
+3. Click **Load unpacked** and choose the `dist` folder.
+4. Connect a service, as above. This copy has its own login and its own [Spotify login address](docs/setup-spotify.md).
 
 ## If something goes wrong
 
@@ -100,7 +121,7 @@ Wisc On remembers what it added, even if you've removed it since. In Settings, c
 
 ### How do I save what WPR Music plays to TIDAL or Spotify?
 
-Install Wisc On in Chrome and connect TIDAL or Spotify. Then open the WPR Music playlist page, point at a piece and click **Add**. Wisc On looks for the recording that aired and puts it in a playlist on your account.
+Add Wisc On from the Chrome Web Store and connect TIDAL or Spotify. Then open the WPR Music playlist page, point at a piece and click **Add**. Wisc On looks for the recording that aired and puts it in a playlist on your account.
 
 ### How do I find out what WPR Music played?
 
@@ -112,7 +133,7 @@ Thirteen WPR Music shows list their recordings, including Simply Folk, Evening J
 
 ### How much of a show does it find?
 
-I've run three whole shows through TIDAL. It found 12 of 15 pieces from Drivetime Classics on December 29, 2026, 54 of 57 from Simply Folk on December 27, and 34 of 40 from Evening Jazz on December 26.
+I've run three whole shows through TIDAL. It found 12 of 15 pieces from Drivetime Classics on December 29, 2026, 54 of 57 from Simply Folk on December 27, and 34 of 40 from Evening Jazz on December 26. I ran Simply Folk and Evening Jazz with matching fixes that reach the store in version 0.1.1.
 
 ### What if the Add buttons don't show?
 

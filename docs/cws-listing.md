@@ -1,8 +1,10 @@
 # Chrome Web Store listing
 
+Published December 30, 2026: [Wisc On](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc), item ID `ookaaacholchidhphlbpaffmphhfljgc`. For a new version, raise the number in `package.json`, run `npm run pack` and upload the zip to that item. Its ID and login address stay the same.
+
 What to paste into the [developer dashboard](https://chrome.google.com/webstore/devconsole). Build the package with `npm run pack` and upload `wisc-on-v0.1.0.zip`. A zip made from `npm run build` is refused, because it still has the pinned `key`.
 
-## Order of steps
+## Order of steps for a first upload
 
 1. **New item**, then upload the zip.
 2. Copy the item ID the store assigns. Add `https://<item id>.chromiumapp.org/` to the redirect list of the wisc-on app at <https://developer.tidal.com/dashboard>. Without it, nobody who installs from the store can log in to TIDAL.

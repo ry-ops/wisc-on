@@ -4,17 +4,15 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 
 ## Next up
 
-1. **Get version 0.1.0 through Chrome Web Store review.** It was submitted on December 29, 2026. Once it's approved:
-   - Install the store copy and log in to TIDAL with it. The store copy has a different extension ID, so this login hasn't been tested yet.
-   - Put the store link in the README and on the website, in place of "in review" and the build steps.
-   - Finish the how-to video with the real store page, then post it. The rest of it is made.
-2. **Add the website to Google Search Console and Bing.** This can be done now, while the review is pending.
+1. **Finish the how-to video.** Version 0.1.0 is [in the Chrome Web Store](https://chromewebstore.google.com/detail/wisc-on/ookaaacholchidhphlbpaffmphhfljgc), so add the real store page, then post it. The rest of it is made.
+2. **Add the website to Google Search Console and Bing.**
    - Add `https://ry-ops.github.io/wisc-on/` as a site in Search Console and choose the "HTML tag" way to verify it.
    - Put that tag on the site, then submit the sitemap.
    - Do the same in Bing Webmaster Tools.
 3. **Submit version 0.1.1.** It carries the title fix, stricter jazz matching and a troubleshooting section in Settings, which 0.1.0 doesn't have.
    - Raise the version in `package.json`, then run `npm run pack`.
    - Upload the new zip in the store dashboard, and set the listing's homepage to the website.
+   - Once it's live, take "Coming in 0.1.1" and the two other mentions of 0.1.1 out of the README, and change its "The store has version" line. The website follows.
 4. **Help people find it.**
    - Upload a social preview picture in the GitHub repository's settings.
    - Link to Wisc On from Rawk On's README and from my main site.
@@ -34,5 +32,5 @@ What's next for Wisc On, in the order I plan to do it. Updated December 30, 2026
 
 ## Done
 
-- **December 30, 2026:** website, animated README, list of shows, Simply Folk run through TIDAL (52 of 57 pieces, then 54 with the title fix), guide pages for TIDAL, Spotify and shows, stricter jazz matching, Evening Jazz run through TIDAL (34 of 40 pieces).
+- **December 30, 2026:** version 0.1.0 published in the Chrome Web Store, store copy installed and working, store link in the README and on the website, website, animated README, list of shows, Simply Folk run through TIDAL (52 of 57 pieces, then 54 with the title fix), guide pages for TIDAL, Spotify and shows, stricter jazz matching, Evening Jazz run through TIDAL (34 of 40 pieces).
 - **December 29, 2026:** version 0.1.0 submitted to the store, first whole show run through TIDAL (Drivetime Classics, 12 of 15 pieces).
